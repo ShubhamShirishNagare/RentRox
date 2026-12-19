@@ -1,15 +1,419 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FeatureList, { type FeatureItem } from '../components/FeatureList.astro';
+import StepsList, { type StepItem } from '../components/StepsList.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
 import { siteConfig } from '../data/site';
+import { homeServices } from '../data/services';
+import { equipmentCategories, type EquipmentCategorySlug } from '../data/equipment';
+import { industries } from '../data/industries';
+import { faqsByGroup } from '../data/faqs';
+import { faqSchema, type FaqItem } from '../lib/schema';
+
+const pageTitle = 'RENTROX | IT Equipment Rental, Sales & Services';
+const pageDescription =
+  'Rent, buy or configure business IT equipment with RENTROX: laptops, workstations, servers, networking, projectors, support, and e-waste collection.';
+
+// Editable hero trust promises (no statistics or unverified claims)
+const heroPromises: string[] = [
+  'Flexible rental terms',
+  'Configured and tested before delivery',
+  'Support after delivery',
+];
+
+const rentalCategoryTaglines: Record<EquipmentCategorySlug, string> = {
+  laptops: 'Business laptops for onboarding, projects, and training cohorts.',
+  'desktops-workstations': 'Desktop PCs and workstations for office floors and heavy workloads.',
+  servers: 'Tower and rack servers for staging, migrations, and backups.',
+  'networking-equipment': 'Switches, routers, and access points for temporary or permanent sites.',
+  'projectors-events': 'Projection setups for seminars, conferences, and training rooms.',
+  peripherals: 'Monitors, printers, UPS, docks, keyboards, mice, webcams, and headsets.',
+};
+
+const whyRentroxFeatures: FeatureItem[] = [
+  {
+    icon: 'layers',
+    title: 'One partner for rent, buy and build',
+    text: 'Source short-term rentals, purchase hardware, or order custom-configured systems through a single point of contact.',
+  },
+  {
+    icon: 'sliders',
+    title: 'Equipment configured to your workload',
+    text: 'Every quote aligns processor, memory, storage, and display options with the software and tasks your team runs.',
+  },
+  {
+    icon: 'clock',
+    title: 'Flexible terms',
+    text: 'Plan IT requirements across short events, seasonal projects, or longer business deployments as headcount changes.',
+  },
+  {
+    icon: 'wrench',
+    title: 'Support after delivery',
+    text: 'Clear fault-reporting and assistance channels keep your IT and operations teams supported during the active term.',
+  },
+  {
+    icon: 'file-text',
+    title: 'Transparent quotations',
+    text: 'Itemised quotes outline configurations, inclusions, peripherals, and policy terms before you issue a purchase order.',
+  },
+  {
+    icon: 'recycle',
+    title: 'Responsible e-waste handover',
+    text: 'Structured collection and handover to authorised recyclers when business equipment reaches end of use.',
+  },
+];
+
+const processSteps: StepItem[] = [
+  {
+    title: 'Tell us what you need',
+    text: 'Share equipment categories, quantities, preferred specs, duration, and target location for your team or event.',
+  },
+  {
+    title: 'Receive your quote',
+    text: 'Review an itemised quotation covering available options, inclusions, pricing, and applicable terms.',
+  },
+  {
+    title: 'Delivery and setup',
+    text: 'Approved systems are prepared, tested against your brief, and scheduled for handover or deployment.',
+  },
+  {
+    title: 'Ongoing support',
+    text: 'Reach out during your deployment for troubleshooting, upgrades, extensions, or end-of-term return coordination.',
+  },
+];
+
+// Reused FAQs covering renting and buying (no invented policies)
+const homeFaqs: FaqItem[] = [
+  faqsByGroup.laptops[0],
+  faqsByGroup.laptops[1],
+  faqsByGroup.laptops[2],
+  faqsByGroup.laptops[5],
+  faqsByGroup.buy[1],
+];
+
+// Placeholder arrays for flag-gated sections (populate only with verified real data)
+const testimonials: { quote: string; name: string; role: string; company: string }[] = [];
+const brandLogos: { name: string }[] = [];
+const certifications: { name: string; note?: string }[] = [];
 ---
 
 <BaseLayout
-  title={`${siteConfig.name} — ${siteConfig.descriptor}`}
-  description="RENTROX provides business IT equipment rental, sales, PC and workstation configuration, network solutions, and e-waste collection and handover to authorised recyclers."
+  title={pageTitle}
+  description={pageDescription}
   canonicalPath="/"
+  schema={[faqSchema(homeFaqs)]}
 >
-  <section class="container py-16 md:py-24">
-    <h1 class="text-navy">{siteConfig.name}</h1>
-    <p class="mt-3 text-base text-slate-600">{siteConfig.descriptor}</p>
+  <!-- 1. Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy via-[#0f2d56] to-brand text-white">
+    <div
+      class="pointer-events-none absolute inset-0 opacity-15"
+      style="background-image: linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 40px 40px;"
+      aria-hidden="true"
+    ></div>
+
+    <div class="container relative z-10 py-14 md:py-20 lg:py-24">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-semibold tracking-wider text-brand-light uppercase">
+            {siteConfig.descriptor}
+          </p>
+          <h1 class="mt-3 text-white">
+            Rent, Buy or Build Your IT Setup. One Partner, Complete Support.
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 md:text-lg">
+            Business-ready laptops, workstations, servers, networking equipment, and projectors
+            supplied on rental, purchase, or custom configuration terms with ongoing support.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button href="/get-a-quote/" variant="primary" size="lg" onDark={true}>
+              Get a Quote
+            </Button>
+            <Button href="/rent/" variant="secondary" size="lg" onDark={true}>
+              Explore Rentals
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <ImagePlaceholder
+            icon="laptop"
+            label="Homepage hero IT setup image"
+            alt="Business IT hardware setup including laptops, workstations, servers, and networking equipment"
+            aspect="4/3"
+            class="ring-1 ring-white/20 shadow-xl"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 border-t border-white/15 bg-navy/40">
+      <div class="container py-4">
+        <ul class="flex flex-col gap-3 text-sm font-medium text-slate-100 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          {heroPromises.map((promise) => (
+            <li class="inline-flex items-center gap-2">
+              <Icon name="check" class="h-4 w-4 shrink-0 text-accent" />
+              <span>{promise}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </section>
+
+  <!-- 2. What we do (5 services; CCTV excluded) -->
+  <Section
+    background="grey"
+    eyebrow="What we do"
+    title="End-to-end IT hardware and support services"
+    intro="Choose the procurement model that fits your budget and timeline—rental, direct purchase, custom configuration, network management, or end-of-life handover."
+  >
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {homeServices.map((service) => (
+        <ServiceCard
+          title={service.name}
+          description={service.shortDescription}
+          href={service.href}
+          icon={service.icon}
+        />
+      ))}
+    </div>
+  </Section>
+
+  <!-- 3. Popular rentals -->
+  <Section
+    background="white"
+    eyebrow="Popular rentals"
+    title="Rental equipment across six business categories"
+    intro="Explore the hardware categories available for quote-based short-term and long-term business rental."
+  >
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {equipmentCategories.map((category) => (
+        <a
+          href={category.href}
+          class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+        >
+          <ImagePlaceholder
+            icon={category.icon}
+            label={`${category.name} photo`}
+            alt={`${category.name} available for business rental`}
+            aspect="16/9"
+            class="rounded-none rounded-t-xl"
+          />
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="text-lg font-semibold text-navy transition-colors group-hover:text-brand">
+              {category.name}
+            </h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              {rentalCategoryTaglines[category.slug]}
+            </p>
+            <span class="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-brand">
+              <span>View {category.name.toLowerCase()}</span>
+              <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 4. Why RENTROX -->
+  <Section
+    background="grey"
+    eyebrow="Why RENTROX"
+    title="Built for IT and procurement teams"
+    intro="Clear processes designed to help organisations plan, deploy, and maintain business hardware without unnecessary friction."
+  >
+    <FeatureList items={whyRentroxFeatures} columns={3} />
+  </Section>
+
+  <!-- 5. How it works -->
+  <Section
+    background="white"
+    eyebrow="How it works"
+    title="From requirement to active deployment"
+    intro="A straightforward four-step process for rental, purchase, and configuration inquiries."
+  >
+    <StepsList items={processSteps} />
+  </Section>
+
+  <!-- 6. Build your own workstation teaser -->
+  <Section background="grey" id="custom-builds">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <ImagePlaceholder
+          icon="cpu"
+          label="Custom PC and workstation build photo"
+          alt="Custom-configured desktop PC and workstation build"
+          aspect="4/3"
+        />
+      </div>
+      <div class="lg:col-span-6">
+        <p class="text-xs font-semibold tracking-wider text-brand uppercase">
+          Custom Configuration
+        </p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy md:text-3xl">
+          Build your own PC or workstation
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-600">
+          When off-the-shelf systems do not fit your workload, share the software and performance
+          requirements your team relies on. We configure and assemble desktops and workstations for
+          design, video editing, engineering, and software development teams.
+        </p>
+        <ul class="mt-5 grid gap-2.5 text-sm text-slate-700 sm:grid-cols-2">
+          <li class="inline-flex items-center gap-2">
+            <Icon name="check" class="h-4 w-4 shrink-0 text-brand" />
+            <span>Design and CAD workstations</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <Icon name="check" class="h-4 w-4 shrink-0 text-brand" />
+            <span>Video editing systems</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <Icon name="check" class="h-4 w-4 shrink-0 text-brand" />
+            <span>Engineering and simulation</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <Icon name="check" class="h-4 w-4 shrink-0 text-brand" />
+            <span>Software development PCs</span>
+          </li>
+        </ul>
+        <div class="mt-8">
+          <Button href="/build/" variant="primary" size="lg">
+            Explore PC &amp; Workstation Builds
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. Industries -->
+  <Section
+    background="white"
+    eyebrow="Industries"
+    title="Hardware planning for diverse business sectors"
+    intro="Typical IT equipment needs differ across teams. Explore how rental, purchase, and configuration map to your sector."
+  >
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {industries.map((industry) => (
+        <a
+          href={`/industries/#${industry.slug}`}
+          class="group flex h-full flex-col rounded-xl border border-slate-200 bg-surface-muted p-5 transition-shadow hover:shadow-md"
+        >
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-brand shadow-sm">
+            <Icon name={industry.icon} class="h-5 w-5" />
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-navy transition-colors group-hover:text-brand">
+            {industry.name}
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{industry.description}</p>
+        </a>
+      ))}
+    </div>
+    <div class="mt-8">
+      <Button href="/industries/" variant="secondary">
+        View all industries
+      </Button>
+    </div>
+  </Section>
+
+  <!-- 8. Testimonials (hidden unless siteConfig.showTestimonials is true) -->
+  {siteConfig.showTestimonials && testimonials.length > 0 && (
+    <Section background="grey" eyebrow="Testimonials" title="What business clients say">
+      <div class="grid gap-6 md:grid-cols-3">
+        {testimonials.map((item) => (
+          <figure class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <blockquote class="text-sm leading-relaxed text-slate-700">
+              &ldquo;{item.quote}&rdquo;
+            </blockquote>
+            <figcaption class="mt-4 text-sm">
+              <p class="font-semibold text-navy">{item.name}</p>
+              <p class="text-slate-600">
+                {item.role}, {item.company}
+              </p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <!-- 9. Brands and certifications (hidden unless respective flags are true) -->
+  {(siteConfig.showBrandLogos && brandLogos.length > 0) ||
+  (siteConfig.showCertifications && certifications.length > 0) ? (
+    <Section background="white" eyebrow="Partners & Credentials" title="Brands and certifications">
+      <div class="space-y-10">
+        {siteConfig.showBrandLogos && brandLogos.length > 0 && (
+          <div>
+            <h3 class="text-lg font-semibold text-navy">Brands</h3>
+            <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+              {brandLogos.map((brand) => (
+                <li class="flex min-h-[64px] items-center justify-center rounded-xl border border-slate-200 bg-surface-muted px-4 py-3 text-sm font-medium text-navy">
+                  {brand.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {siteConfig.showCertifications && certifications.length > 0 && (
+          <div>
+            <h3 class="text-lg font-semibold text-navy">Certifications</h3>
+            <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {certifications.map((cert) => (
+                <li class="rounded-xl border border-slate-200 bg-surface-muted p-4">
+                  <p class="text-sm font-semibold text-navy">{cert.name}</p>
+                  {cert.note && <p class="mt-1 text-xs text-slate-600">{cert.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </Section>
+  ) : null}
+
+  <!-- 10. E-waste strip -->
+  <Section background="grey" compact={true}>
+    <div class="flex flex-col items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center md:p-8">
+      <div class="flex items-start gap-4">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-brand">
+          <Icon name="recycle" class="h-5 w-5" />
+        </div>
+        <div>
+          <h2 class="text-lg font-semibold text-navy">
+            Responsible e-waste collection and handover to authorised recyclers
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">
+            Schedule pickup for retired laptops, desktops, servers, networking gear, and office IT
+            electronics.
+          </p>
+        </div>
+      </div>
+      <Button href="/e-waste/" variant="secondary" class="shrink-0">
+        Learn about E-Waste
+      </Button>
+    </div>
+  </Section>
+
+  <!-- 11. FAQ -->
+  <Section
+    background="white"
+    eyebrow="FAQ"
+    title="Common questions on renting and buying"
+    intro="Straightforward answers to help your IT and procurement team prepare a quote request."
+    align="center"
+  >
+    <FAQ items={homeFaqs} />
+  </Section>
+
+  <!-- 12. Final CTASection -->
+  <CTASection
+    title="Tell us what you need and we will prepare a quote."
+    text="Share your equipment list, quantities, preferred configuration, and timeline. Our team will respond with an itemised quotation."
+  />
 </BaseLayout>
