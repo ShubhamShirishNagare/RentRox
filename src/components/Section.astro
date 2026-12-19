@@ -1,0 +1,68 @@
+---
+interface Props {
+  background?: 'white' | 'grey' | 'navy';
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  id?: string;
+  compact?: boolean;
+  align?: 'left' | 'center';
+}
+
+const {
+  background = 'white',
+  eyebrow,
+  title,
+  intro,
+  id,
+  compact = false,
+  align = 'left',
+} = Astro.props;
+
+const bgClasses: Record<string, string> = {
+  white: 'bg-white text-navy',
+  grey: 'bg-surface-muted text-navy',
+  navy: 'bg-navy text-white',
+};
+
+const paddingClass = compact ? 'py-10 md:py-14' : 'py-14 md:py-20';
+const isDark = background === 'navy';
+const headerAlign = align === 'center' ? 'mx-auto text-center' : '';
+---
+
+<section id={id} class={`${bgClasses[background]} ${paddingClass}`}>
+  <div class="container">
+    {(eyebrow || title || intro) && (
+      <div class={`mb-10 max-w-2xl ${headerAlign}`}>
+        {eyebrow && (
+          <p
+            class={`text-xs font-semibold tracking-wider uppercase ${
+              isDark ? 'text-brand-light' : 'text-brand'
+            }`}
+          >
+            {eyebrow}
+          </p>
+        )}
+        {title && (
+          <h2
+            class={`mt-2 text-2xl font-bold tracking-tight md:text-3xl ${
+              isDark ? 'text-white' : 'text-navy'
+            }`}
+          >
+            {title}
+          </h2>
+        )}
+        {intro && (
+          <p
+            class={`mt-3 text-base leading-relaxed ${
+              isDark ? 'text-slate-300' : 'text-slate-600'
+            }`}
+          >
+            {intro}
+          </p>
+        )}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

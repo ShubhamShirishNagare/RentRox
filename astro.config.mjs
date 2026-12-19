@@ -3,7 +3,14 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 const SITE_URL = 'https://www.rentroxitsolutions.com';
-const EXCLUDED_PATHS = new Set(['/thank-you/', '/thank-you', '/404/', '/404']);
+const EXCLUDED_PATHS = new Set([
+  '/thank-you/',
+  '/thank-you',
+  '/404/',
+  '/404',
+  '/styleguide/',
+  '/styleguide',
+]);
 
 export default defineConfig({
   site: SITE_URL,

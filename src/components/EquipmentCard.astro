@@ -1,0 +1,60 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import type { EquipmentItem } from '../data/equipment';
+
+interface Props {
+  item: EquipmentItem;
+  icon?: string;
+}
+
+const { item, icon = 'laptop' } = Astro.props;
+
+const hasRealPrice =
+  typeof item.price === 'number' && Number.isFinite(item.price) && item.price > 0;
+const priceText = hasRealPrice
+  ? `From ₹${item.price!.toLocaleString('en-IN')} / month`
+  : 'Request a quote';
+const quoteHref = `/get-a-quote/?service=rent&item=${encodeURIComponent(item.slug)}`;
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+  <ImagePlaceholder
+    icon={icon}
+    label={item.placeholder ? item.name : `${item.name} photo`}
+    alt={item.placeholder ? undefined : item.name}
+    aspect="4/3"
+    class="rounded-none rounded-t-xl"
+  />
+
+  <div class="flex flex-1 flex-col p-6">
+    {item.subType && (
+      <p class="mb-2 inline-flex self-start rounded-md bg-surface-muted px-2.5 py-1 text-xs font-medium text-brand">
+        {item.subType}
+      </p>
+    )}
+
+    <h3 class="text-lg font-semibold text-navy">{item.name}</h3>
+
+    <ul class="mt-3 flex-1 space-y-2 text-sm text-slate-600">
+      {item.specs.slice(0, 5).map((spec) => (
+        <li class="flex items-start gap-2">
+          <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+          <span>{spec}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-5 border-t border-slate-100 pt-4">
+      <p class={`text-sm font-semibold ${hasRealPrice ? 'text-navy' : 'text-slate-700'}`}>
+        {priceText}
+      </p>
+      <div class="mt-3">
+        <Button href={quoteHref} variant="primary" fullWidth={true}>
+          Get a Quote
+        </Button>
+      </div>
+    </div>
+  </div>
+</article>

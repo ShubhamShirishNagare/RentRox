@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  aspect?: '16/9' | '4/3' | '3/2' | '1/1';
+  icon?: string;
+  label?: string;
+  alt?: string;
+  class?: string;
+}
+
+const {
+  aspect = '4/3',
+  icon = 'image',
+  label,
+  alt,
+  class: className = '',
+} = Astro.props;
+
+const aspectClasses: Record<string, string> = {
+  '16/9': 'aspect-video',
+  '4/3': 'aspect-[4/3]',
+  '3/2': 'aspect-[3/2]',
+  '1/1': 'aspect-square',
+};
+
+const showDevLabel = Boolean(import.meta.env.DEV && label);
+---
+
+<div
+  class={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-navy via-[#12335e] to-brand text-white ${aspectClasses[aspect]} ${className}`}
+  role={alt ? 'img' : undefined}
+  aria-label={alt || undefined}
+  aria-hidden={alt ? undefined : 'true'}
+>
+  <div
+    class="pointer-events-none absolute inset-0 opacity-20"
+    style="background-image: linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 32px 32px;"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 flex flex-col items-center gap-3 px-4 text-center">
+    <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
+      <Icon name={icon} class="h-7 w-7 text-white" />
+    </div>
+    {showDevLabel && (
+      <span class="rounded-md bg-black/35 px-2.5 py-1 text-xs font-medium tracking-wide text-slate-100">
+        {label}
+      </span>
+    )}
+  </div>
+</div>

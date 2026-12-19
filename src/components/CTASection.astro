@@ -1,0 +1,52 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { quoteLink } from '../lib/navigation';
+import { getWhatsAppHref } from '../lib/schema';
+
+interface Props {
+  title: string;
+  text: string;
+  quoteLabel?: string;
+  quoteHref?: string;
+  whatsappLabel?: string;
+}
+
+const {
+  title,
+  text,
+  quoteLabel = quoteLink.label,
+  quoteHref = quoteLink.href,
+  whatsappLabel = 'Chat on WhatsApp',
+} = Astro.props;
+
+const { href: whatsappHref, external: whatsappExternal } = getWhatsAppHref();
+---
+
+<section class="bg-navy py-14 text-white md:py-20">
+  <div class="container">
+    <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold tracking-tight text-white md:text-3xl">{title}</h2>
+        <p class="mt-3 text-base leading-relaxed text-slate-300">{text}</p>
+      </div>
+
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+        <Button href={quoteHref} variant="primary" size="lg" onDark={true}>
+          {quoteLabel}
+        </Button>
+        <Button
+          href={whatsappHref}
+          variant="secondary"
+          size="lg"
+          onDark={true}
+          external={whatsappExternal}
+          dataEvent="whatsapp_click"
+        >
+          <Icon name="whatsapp" class="h-5 w-5" />
+          <span>{whatsappExternal ? whatsappLabel : 'Contact Us'}</span>
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

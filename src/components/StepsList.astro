@@ -1,0 +1,31 @@
+---
+export interface StepItem {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  items: StepItem[];
+}
+
+const { items } = Astro.props;
+
+const gridCols =
+  items.length === 4
+    ? 'md:grid-cols-2 lg:grid-cols-4'
+    : items.length === 2
+      ? 'md:grid-cols-2'
+      : 'md:grid-cols-3';
+---
+
+<ol class={`grid gap-6 ${gridCols}`}>
+  {items.map((item, index) => (
+    <li class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">
+        {index + 1}
+      </span>
+      <h3 class="mt-4 text-base font-semibold text-navy">{item.title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
+    </li>
+  ))}
+</ol>

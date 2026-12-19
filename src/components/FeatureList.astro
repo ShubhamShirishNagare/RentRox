@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+
+export interface FeatureItem {
+  icon: string;
+  title: string;
+  text: string;
+}
+
+interface Props {
+  items: FeatureItem[];
+  columns?: 2 | 3 | 4;
+  onDark?: boolean;
+}
+
+const { items, columns = 3, onDark = false } = Astro.props;
+
+const gridClasses: Record<number, string> = {
+  2: 'grid-cols-1 md:grid-cols-2',
+  3: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+  4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+};
+---
+
+<div class={`grid gap-6 ${gridClasses[columns]}`}>
+  {items.map((item) => (
+    <div
+      class={`rounded-xl border p-6 ${
+        onDark
+          ? 'border-white/15 bg-white/5 text-white'
+          : 'border-slate-200 bg-white text-navy shadow-sm'
+      }`}
+    >
+      <div
+        class={`flex h-11 w-11 items-center justify-center rounded-lg ${
+          onDark ? 'bg-white/10 text-brand-light' : 'bg-surface-muted text-brand'
+        }`}
+      >
+        <Icon name={item.icon} class="h-5 w-5" />
+      </div>
+      <h3 class={`mt-4 text-base font-semibold ${onDark ? 'text-white' : 'text-navy'}`}>
+        {item.title}
+      </h3>
+      <p class={`mt-2 text-sm leading-relaxed ${onDark ? 'text-slate-300' : 'text-slate-600'}`}>
+        {item.text}
+      </p>
+    </div>
+  ))}
+</div>

@@ -65,3 +65,11 @@ Copy `.env.example` to `.env` for local development (never commit `.env`):
 - `FROM_EMAIL`
 - `SHEETS_WEBHOOK_URL` (optional)
 - `PUBLIC_SITE_ENV` (`staging` or `production`)
+
+## Pre-Launch Checklist
+
+- Delete the temporary internal review page `src/pages/styleguide.astro` (and remove `/styleguide/` from `EXCLUDED_PATHS` in `astro.config.mjs` once deleted).
+- Replace all `[[...]]` placeholders in `src/data/site.ts`, `src/data/equipment.ts`, and `src/data/faqs.ts` with verified real values.
+- Place the real brand logo at `public/images/logo.jpg`.
+- Set `PUBLIC_SITE_ENV=production` in the production deployment environment so indexable pages output `index, follow`.
+- Run `npm run build` and `npm run check:placeholders` and confirm both pass with zero errors.

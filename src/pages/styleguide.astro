@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FeatureList from '../components/FeatureList.astro';
+import StepsList from '../components/StepsList.astro';
+import EquipmentCard from '../components/EquipmentCard.astro';
+import FAQ from '../components/FAQ.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { homeServices } from '../data/services';
+import { equipmentCategories } from '../data/equipment';
+import { faqsByGroup } from '../data/faqs';
+import { industries } from '../data/industries';
+
+const sampleFeatures = [
+  {
+    icon: 'sliders',
+    title: 'Tailored configurations',
+    text: 'Systems are quoted against the processor, memory, storage, and software profile your team shares.',
+  },
+  {
+    icon: 'clock',
+    title: 'Flexible terms',
+    text: 'Request short-term event setups or longer business terms depending on project duration.',
+  },
+  {
+    icon: 'shield',
+    title: 'Structured handover',
+    text: 'Clear quotation scope covering delivery expectations, support contact, and end-of-term return steps.',
+  },
+];
+
+const sampleSteps = [
+  {
+    title: 'Share your requirement',
+    text: 'Send equipment category, quantity, preferred specs, duration, and target location.',
+  },
+  {
+    title: 'Receive a quote',
+    text: 'We prepare an itemised business quotation with availability and terms for review.',
+  },
+  {
+    title: 'Confirm and schedule',
+    text: 'Approve the quotation to arrange configuration, dispatch, and onboarding details.',
+  },
+];
+
+const laptopCategory = equipmentCategories[0];
+const networkCategory = equipmentCategories[3];
+
+const sampleRelatedLinks = [
+  {
+    label: 'IT Equipment Rental',
+    href: '/rent/',
+    description: 'Browse laptops, desktops, workstations, servers, networking gear, projectors, and peripherals.',
+  },
+  {
+    label: 'IT Sales & Reselling',
+    href: '/buy/',
+    description: 'Request quote-based pricing for business IT hardware purchases.',
+  },
+  {
+    label: 'E-Waste Collection',
+    href: '/e-waste/',
+    description: 'Collection and handover to authorised recyclers for retired equipment.',
+  },
+];
+
+const iconNames = [
+  'laptop', 'desktop', 'server', 'network', 'projector', 'peripherals',
+  'shopping-bag', 'cpu', 'shield', 'recycle', 'camera', 'building',
+  'headset', 'graduation', 'compass', 'film', 'factory', 'bank',
+  'rocket', 'check', 'clock', 'wrench', 'layers', 'file-text',
+  'sliders', 'arrow-right', 'chevron-down', 'phone', 'mail', 'map-pin',
+  'whatsapp', 'help-circle', 'image',
+];
+---
+
+<BaseLayout
+  title="Component Styleguide (Internal) | RENTROX"
+  description="Temporary internal styleguide displaying reusable RENTROX UI components. Remove before launch."
+  canonicalPath="/styleguide/"
+  noindex={true}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Styleguide', href: '/styleguide/' },
+  ]}
+>
+  <PageHero
+    eyebrow="Internal review — remove before launch"
+    title="Component Styleguide"
+    intro="Temporary page rendering every reusable component, variant, and data structure for design and responsive review. Do not publish this route to production."
+    primaryCta={{ label: 'Get a Quote', href: '/get-a-quote/' }}
+    secondaryCta={{ label: 'Browse Rent', href: '/rent/' }}
+    image={{ icon: 'layers', label: 'Hero ImagePlaceholder (4:3)', aspect: '4/3' }}
+  />
+
+  <Section
+    background="grey"
+    eyebrow="Actions"
+    title="Buttons"
+    intro="Primary (orange with navy text for WCAG contrast), secondary outline, and ghost variants in sm, md, and lg sizes."
+  >
+    <div class="space-y-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <Button variant="primary" size="sm">Primary sm</Button>
+        <Button variant="primary" size="md">Primary md</Button>
+        <Button variant="primary" size="lg">Primary lg</Button>
+        <Button variant="secondary" size="sm">Secondary sm</Button>
+        <Button variant="secondary" size="md">Secondary md</Button>
+        <Button variant="secondary" size="lg">Secondary lg</Button>
+        <Button variant="ghost" size="md">Ghost link</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 rounded-xl bg-navy p-6">
+        <Button variant="primary" onDark={true}>Primary on dark</Button>
+        <Button variant="secondary" onDark={true}>Secondary on dark</Button>
+        <Button variant="ghost" onDark={true}>Ghost on dark</Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    background="white"
+    eyebrow="Visuals"
+    title="Image Placeholders"
+    intro="Navy-to-blue gradient blocks with inline SVG icons. Labels render only in dev mode and are stripped from production builds."
+  >
+    <div class="grid gap-6 md:grid-cols-4">
+      <ImagePlaceholder aspect="16/9" icon="projector" label="16:9 Projector" />
+      <ImagePlaceholder aspect="4/3" icon="laptop" label="4:3 Laptop" />
+      <ImagePlaceholder aspect="3/2" icon="server" label="3:2 Server" />
+      <ImagePlaceholder aspect="1/1" icon="network" label="1:1 Network" />
+    </div>
+  </Section>
+
+  <Section
+    background="grey"
+    eyebrow="Services data"
+    title="Service Cards (homeServices — CCTV excluded)"
+    intro="Driven by src/data/services.ts where showOnHome is true."
+  >
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {homeServices.map((service) => (
+        <ServiceCard
+          title={service.name}
+          description={service.shortDescription}
+          href={service.href}
+          icon={service.icon}
+        />
+      ))}
+    </div>
+  </Section>
+
+  <Section
+    background="white"
+    eyebrow="Equipment data"
+    title="Equipment Cards"
+    intro="Cards show placeholder models and Request a quote when price is null. Real numbers render as From ₹X / month."
+  >
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {laptopCategory.items.map((item) => (
+        <EquipmentCard item={item} icon={laptopCategory.icon} />
+      ))}
+      <EquipmentCard item={networkCategory.items[0]} icon={networkCategory.icon} />
+      <EquipmentCard item={networkCategory.items[1]} icon={networkCategory.icon} />
+      <EquipmentCard item={networkCategory.items[2]} icon={networkCategory.icon} />
+    </div>
+  </Section>
+
+  <Section
+    background="navy"
+    eyebrow="Features on dark"
+    title="FeatureList (onDark)"
+    intro="Supports 2, 3, or 4 columns on white, grey, or navy sections."
+  >
+    <FeatureList items={sampleFeatures} columns={3} onDark={true} />
+  </Section>
+
+  <Section
+    background="grey"
+    eyebrow="Process"
+    title="StepsList"
+    intro="Numbered steps for quoting, deployment, or e-waste collection handover."
+  >
+    <StepsList items={sampleSteps} />
+  </Section>
+
+  <Section
+    background="white"
+    eyebrow="Industries data"
+    title="Industries Preview"
+    intro="Data preview from src/data/industries.ts."
+  >
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {industries.map((industry) => (
+        <div class="rounded-xl border border-slate-200 bg-surface-muted p-5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-brand shadow-sm">
+            <Icon name={industry.icon} class="h-5 w-5" />
+          </div>
+          <h3 class="mt-3 text-base font-semibold text-navy">{industry.name}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{industry.description}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section background="grey" eyebrow="Accordion" title="FAQ Component" align="center">
+    <FAQ items={faqsByGroup.laptops} />
+  </Section>
+
+  <Section background="white" eyebrow="Internal links" title="RelatedLinks">
+    <RelatedLinks links={sampleRelatedLinks} />
+  </Section>
+
+  <Section background="grey" eyebrow="Icons" title="Inline SVG Icon Set">
+    <div class="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-11">
+      {iconNames.map((name) => (
+        <div class="flex flex-col items-center gap-2 rounded-lg border border-slate-200 bg-white p-3 text-navy">
+          <Icon name={name} class="h-6 w-6" />
+          <span class="text-center text-[11px] text-slate-600">{name}</span>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <CTASection
+    title="Need help planning your IT setup?"
+    text="Share your quantities, categories, and preferred timelines to receive a tailored business quote."
+  />
+</BaseLayout>
