@@ -52,10 +52,10 @@ export function formatAddress(): string {
 }
 
 /** Generates Organization JSON-LD omitting any field whose value still contains "[[". */
-export function organizationSchema(): JsonLdObject {
+export function organizationSchema(localBusiness = false): JsonLdObject {
   const schema: JsonLdObject = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': localBusiness ? ['Organization', 'LocalBusiness'] : 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.descriptor,

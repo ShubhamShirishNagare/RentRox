@@ -72,4 +72,5 @@ Copy `.env.example` to `.env` for local development (never commit `.env`):
 - Replace all `[[...]]` placeholders in `src/data/site.ts`, `src/data/equipment.ts`, and `src/data/faqs.ts` with verified real values.
 - Place the real brand logo at `public/images/logo.jpg`.
 - Set `PUBLIC_SITE_ENV=production` in the production deployment environment so indexable pages output `index, follow`.
+- Have a legal professional review the draft Privacy Policy and Terms of Service pages before launch (both show a dev-only draft notice).
 - Run `npm run build` and `npm run check:placeholders` and confirm both pass with zero errors.

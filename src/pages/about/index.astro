@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import FeatureList, { type FeatureItem } from '../../components/FeatureList.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedLinks, { type RelatedLinkItem } from '../../components/RelatedLinks.astro';
+import { serviceSchema, formatAddress } from '../../lib/schema';
+import { siteConfig } from '../../data/site';
+import { services } from '../../data/services';
+
+const pageTitle = 'About RENTROX | IT Solutions & IT Services';
+const pageDescription =
+  'RENTROX is an IT solutions and services company offering equipment rental, sales, custom configuration, network management, and e-waste collection for businesses.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+
+const values: FeatureItem[] = [
+  {
+    icon: 'file-text',
+    title: 'Quoted before committed',
+    text: 'Every requirement is scoped and itemised before work begins, so procurement teams can review exactly what is being supplied and at what terms.',
+  },
+  {
+    icon: 'sliders',
+    title: 'Matched to the workload',
+    text: 'Hardware recommendations start from what your software and team actually need, not from a generic catalogue preset.',
+  },
+  {
+    icon: 'wrench',
+    title: 'Supported after handover',
+    text: 'Rental, purchase, and configuration projects include defined support channels so issues are handled after delivery, not just before it.',
+  },
+  {
+    icon: 'shield',
+    title: 'Responsible end-of-life handling',
+    text: 'Retired equipment is collected and handed over to authorised recyclers, giving businesses a clean exit path for their IT assets.',
+  },
+];
+
+const companyDetails: { label: string; value: string }[] = [
+  { label: 'Legal name', value: siteConfig.companyLegalName },
+  { label: 'GST number', value: siteConfig.gstNumber },
+  { label: 'Registered address', value: formatAddress() },
+  { label: 'Years in business', value: siteConfig.yearsInBusiness },
+];
+
+const relatedLinks: RelatedLinkItem[] = [
+  { label: 'IT Equipment Rental', href: '/rent/', description: 'Rent laptops, servers, networking gear, and more.' },
+  { label: 'IT Sales & Reselling', href: '/buy/', description: 'Purchase business IT hardware.' },
+  { label: 'Contact RENTROX', href: '/contact/', description: 'Reach the team with questions or requirements.' },
+];
+
+const schema = [
+  serviceSchema('RENTROX — IT Solutions & IT Services', 'IT equipment rental, sales, custom configuration, network solutions, and e-waste collection for businesses.', '/about/'),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/about/"
+  schema={schema}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero -->
+  <PageHero
+    eyebrow="About Us"
+    title="About RENTROX"
+    intro="RENTROX is an IT solutions and IT services company supporting businesses with equipment rental, sales and reselling, custom PC and workstation configuration, network solutions and management, and e-waste collection."
+    primaryCta={{ label: 'Get a Quote', href: '/get-a-quote/' }}
+    secondaryCta={{ label: 'Contact Us', href: '/contact/' }}
+    image={{
+      icon: 'building',
+      label: 'RENTROX office and team photo',
+      alt: 'RENTROX team workspace for IT solutions and services',
+    }}
+  />
+
+  <!-- Who we are -->
+  <Section
+    background="grey"
+    eyebrow="Who we are"
+    title="One partner for business IT hardware and support"
+    intro="RENTROX works with organisations that need dependable IT equipment and the support around it — whether the requirement is a short-term rental, a permanent purchase, a custom build, or a network that needs ongoing attention."
+  >
+    <div class="max-w-3xl space-y-4 text-base leading-relaxed text-slate-700">
+      <p>
+        Our work spans the full lifecycle of business IT hardware. On the rental side, we supply
+        laptops, desktops, workstations, servers, networking equipment, projectors, and peripherals
+        on flexible terms for projects, events, onboarding, and temporary capacity needs. On the
+        sales side, the same categories are available for outright purchase with itemised,
+        quote-based pricing.
+      </p>
+      <p>
+        Between those two models sits configuration: when off-the-shelf systems do not match a
+        workload, we assemble and test custom PCs and workstations for design, engineering, video,
+        and development teams. Network planning, setup, and ongoing management round out the
+        offering, and retired equipment can be collected and handed over to authorised recyclers
+        through our e-waste service.
+      </p>
+      <p>
+        The common thread is a single point of contact. Instead of coordinating separate vendors
+        for rental, purchase, configuration, and disposal, clients work with one team that
+        understands the whole requirement.
+      </p>
+    </div>
+  </Section>
+
+  <!-- What we stand for -->
+  <Section
+    background="white"
+    eyebrow="What we stand for"
+    title="How we approach client work"
+    intro="These principles shape how every quote, deployment, and support engagement is handled."
+  >
+    <FeatureList items={values} columns={2} />
+  </Section>
+
+  <!-- Services overview -->
+  <Section
+    background="grey"
+    eyebrow="What we do"
+    title="Our services"
+    intro="Five core service lines covering the equipment and support businesses need. CCTV installation is also available as an add-on service on request."
+  >
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services
+        .filter((service) => service.showOnHome)
+        .map((service) => (
+          <div class="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-semibold text-navy">{service.name}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              {service.shortDescription}
+            </p>
+            <a
+              href={service.href}
+              class="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+            >
+              Learn more
+              <Icon name="arrow-right" class="h-4 w-4" />
+            </a>
+          </div>
+        ))}
+    </div>
+  </Section>
+
+  <!-- Team (flag-gated) -->
+  {siteConfig.showTeam && (
+    <Section background="white" eyebrow="Team" title="Meet the team">
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+        Team profiles will be published here once verified details are available.
+      </p>
+    </Section>
+  )}
+
+  <!-- Certifications (flag-gated) -->
+  {siteConfig.showCertifications && (
+    <Section background="grey" eyebrow="Certifications" title="Certifications">
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+        Certification details will be listed here once verified.
+      </p>
+    </Section>
+  )}
+
+  <!-- Company details -->
+  <Section background="white" eyebrow="Company details" title="Registered information">
+    <div class="max-w-3xl overflow-hidden rounded-xl border border-slate-200">
+      <dl class="divide-y divide-slate-200">
+        {companyDetails.map((detail) => (
+          <div class="grid gap-1 bg-white px-6 py-4 sm:grid-cols-3 sm:gap-4">
+            <dt class="text-sm font-semibold text-navy">{detail.label}</dt>
+            <dd class="text-sm text-slate-600 sm:col-span-2">{detail.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="mt-8">
+      <Button href="/contact/" variant="secondary">
+        Contact us
+      </Button>
+    </div>
+  </Section>
+
+  <!-- Related -->
+  <Section background="grey" eyebrow="Related" title="Explore RENTROX">
+    <RelatedLinks title="Related pages" links={relatedLinks} />
+  </Section>
+
+  <CTASection
+    title="Tell us what you need and we will prepare a quote."
+    text="Share your IT equipment requirements and our team will respond with an itemised quotation."
+  />
+</BaseLayout>

@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { serviceSchema } from '../../lib/schema';
+import { siteConfig } from '../../data/site';
+
+const pageTitle = 'Terms of Service | RENTROX';
+const pageDescription =
+  'Terms governing use of the RENTROX website and the rental, purchase, configuration, and support services offered through quote-based engagement.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Terms', href: '/terms/' },
+];
+
+const isDev = import.meta.env.DEV;
+
+const sections: { title: string; body: string[] }[] = [
+  {
+    title: 'About these terms',
+    body: [
+      'These terms govern use of the RENTROX website and the services described on it: IT equipment rental, sales and reselling, custom PC and workstation configuration, network solutions and management, and e-waste collection. By using this website or submitting an enquiry, you agree to these terms.',
+      'Specific commercial terms — pricing, rental periods, deposits, warranty coverage, and service scope — are confirmed in quotations and agreements issued for each engagement.',
+    ],
+  },
+  {
+    title: 'Quotations and orders',
+    body: [
+      'All prices and specifications on this website are indicative. A quotation becomes binding only when confirmed in writing by RENTROX and accepted by you. Quotations are valid for the period stated on the document.',
+      'Submitting a quote request does not create a purchase or rental obligation on either side.',
+    ],
+  },
+  {
+    title: 'Website content',
+    body: [
+      'We work to keep the information on this website accurate, but equipment availability, specifications, and pricing change. Product images and descriptions are for illustration; the quotation governs what is supplied.',
+      'You may not misuse this website, attempt to access restricted areas, or interfere with its operation.',
+    ],
+  },
+  {
+    title: 'Intellectual property',
+    body: [
+      'The RENTROX name, logo, website content, and branding are the property of RENTROX or its licensors. You may not reproduce them without permission.',
+    ],
+  },
+  {
+    title: 'Third-party links',
+    body: [
+      'This website may link to third-party services such as WhatsApp or map providers. We are not responsible for the content or practices of external sites.',
+    ],
+  },
+  {
+    title: 'Limitation of liability',
+    body: [
+      'To the extent permitted by law, RENTROX is not liable for indirect or consequential losses arising from use of this website. Liability for services supplied is governed by the applicable quotation, rental agreement, or service contract.',
+    ],
+  },
+  {
+    title: 'Governing law',
+    body: [
+      'These terms are governed by the laws of India. Any disputes will be subject to the jurisdiction of the courts of [[JURISDICTION_CITY]], India.',
+    ],
+  },
+  {
+    title: 'Changes to these terms',
+    body: [
+      'We may update these terms from time to time. The current version will always be posted on this page.',
+    ],
+  },
+];
+
+const schema = [
+  serviceSchema('Terms of Service', 'Terms governing use of the RENTROX website and its quote-based IT equipment and services.', '/terms/'),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/terms/"
+  schema={schema}
+  breadcrumbs={breadcrumbs}
+>
+  {isDev && (
+    <div class="border-b border-accent/40 bg-accent/10">
+      <div class="container py-3 text-center text-sm font-medium text-navy">
+        Draft – review by a legal professional before launch.
+      </div>
+    </div>
+  )}
+
+  <PageHero
+    eyebrow="Legal"
+    title="Terms of Service"
+    intro="These terms govern your use of the RENTROX website and the services described on it. Service-specific terms are confirmed in each quotation or agreement."
+  />
+
+  <Section background="grey">
+    <div class="mx-auto max-w-3xl space-y-10">
+      {sections.map((section) => (
+        <div>
+          <h2 class="text-xl font-bold text-navy">{section.title}</h2>
+          <div class="mt-3 space-y-3">
+            {section.body.map((paragraph) => (
+              <p class="text-sm leading-relaxed text-slate-700 md:text-base">{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="rounded-xl border border-slate-200 bg-white p-6">
+        <h2 class="text-xl font-bold text-navy">Questions about these terms</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700">
+          Contact us at{' '}
+          <a href={`mailto:${siteConfig.email}`} class="font-medium text-brand underline-offset-2 hover:underline">
+            {siteConfig.email}
+          </a>{' '}
+          or through the{' '}
+          <a href="/contact/" class="font-medium text-brand underline-offset-2 hover:underline">
+            contact page
+          </a>
+          .
+        </p>
+      </div>
+      <p class="text-xs text-slate-500">
+        Last updated: [[TERMS_EFFECTIVE_DATE]]
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

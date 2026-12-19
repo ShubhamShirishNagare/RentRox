@@ -22,6 +22,8 @@ interface Props {
   noindex?: boolean;
   schema?: JsonLdObject[];
   breadcrumbs?: BreadcrumbItem[];
+  localBusiness?: boolean;
+  robots?: string;
 }
 
 const {
@@ -32,9 +34,11 @@ const {
   noindex = false,
   schema = [],
   breadcrumbs = [],
+  localBusiness = false,
+  robots,
 } = Astro.props;
 
-const jsonLdItems: JsonLdObject[] = [organizationSchema()];
+const jsonLdItems: JsonLdObject[] = [organizationSchema(localBusiness)];
 if (breadcrumbs.length > 0) {
   jsonLdItems.push(breadcrumbSchema(breadcrumbs));
 }
@@ -54,6 +58,7 @@ if (schema.length > 0) {
       canonicalPath={canonicalPath}
       ogImage={ogImage}
       noindex={noindex}
+      robots={robots}
     />
     <JsonLd data={jsonLdItems} />
   </head>

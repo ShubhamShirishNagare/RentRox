@@ -10,14 +10,15 @@ interface Props {
   canonicalPath: string;
   ogImage?: string;
   noindex?: boolean;
+  robots?: string;
 }
 
-const { title, description, canonicalPath, ogImage, noindex = false } = Astro.props;
+const { title, description, canonicalPath, ogImage, noindex = false, robots } = Astro.props;
 
 const canonicalUrl = toAbsoluteUrl(canonicalPath);
 const isProduction = import.meta.env.PUBLIC_SITE_ENV === 'production';
 const shouldNoindex = noindex || !isProduction;
-const robotsContent = shouldNoindex ? 'noindex, nofollow' : 'index, follow';
+const robotsContent = robots ?? (shouldNoindex ? 'noindex, nofollow' : 'index, follow');
 
 const hasCustomOgImage = Boolean(ogImage);
 const absoluteOgImage = ogImage ? toAbsoluteUrl(ogImage) : undefined;

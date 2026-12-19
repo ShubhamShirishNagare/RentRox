@@ -1,0 +1,13 @@
+---
+title: "Article title goes here"
+description: "A one or two sentence summary used for meta description and listings."
+pubDate: 2026-01-01
+# updatedDate: 2026-01-15   # optional
+author: "RENTROX Team"
+tags: ["hardware", "rental"]
+draft: true
+# heroImage: "/images/blog/article-name.jpg"   # optional
+---
+
+Write the article body in Markdown. Keep copy factual — no invented statistics,
+client names, or claims. Drafts (draft: true) are excluded from builds.

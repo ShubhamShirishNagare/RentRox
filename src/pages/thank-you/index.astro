@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+
+const pageTitle = 'Thank You | RENTROX';
+const pageDescription = 'Your quote request has been received by RENTROX.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/thank-you/"
+  robots="noindex, follow"
+>
+  <PageHero
+    eyebrow="Quote Request"
+    title="Thank you"
+    intro="Your request has been received. Our team will review the details and get back to you with a quotation."
+  />
+
+  <Section background="grey">
+    <div class="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+      <h2 class="text-xl font-bold text-navy">What happens next</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        You can expect a reply within [[RESPONSE_TIME]]. If your requirement is urgent, reach us on
+        WhatsApp or browse our rental and sales pages in the meantime.
+      </p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <Button href="/rent/" variant="primary" size="lg">
+          Explore Rentals
+        </Button>
+        <Button href="/buy/" variant="secondary" size="lg">
+          Explore Purchasing
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

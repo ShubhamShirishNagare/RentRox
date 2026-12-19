@@ -35,6 +35,7 @@ export interface SiteConfig {
   showBrandLogos: boolean;
   showCertifications: boolean;
   showClientLogos: boolean;
+  showTeam: boolean;
 }
 
 export const siteConfig: SiteConfig = {
@@ -69,4 +70,5 @@ export const siteConfig: SiteConfig = {
   showBrandLogos: false,
   showCertifications: false,
   showClientLogos: false,
+  showTeam: false,
 };
