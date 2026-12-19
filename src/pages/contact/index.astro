@@ -6,6 +6,7 @@ import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import ImagePlaceholder from '../../components/ImagePlaceholder.astro';
 import CTASection from '../../components/CTASection.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
 import { serviceSchema, getWhatsAppHref, isPlaceholder, formatAddress } from '../../lib/schema';
 import { siteConfig } from '../../data/site';
 
@@ -105,26 +106,9 @@ const schema = [
         </div>
       </div>
 
-      <!-- Quote form placeholder -->
+      <!-- Quote form -->
       <div class="lg:col-span-7">
-        <div class="rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 md:p-8">
-          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-            Quote form — placeholder
-          </p>
-          <h2 class="mt-2 text-xl font-bold text-navy">Request a quote</h2>
-          <p class="mt-3 text-sm leading-relaxed text-slate-600">
-            The quote request form will be embedded here. It will collect your name, phone, email,
-            company, and requirement details, then route the enquiry to the relevant service team.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <Button href="/get-a-quote/" variant="primary">
-              Go to Get a Quote
-            </Button>
-            <Button href="/rent/" variant="secondary">
-              Browse rentals
-            </Button>
-          </div>
-        </div>
+        <QuoteForm id="quote-form-contact" />
       </div>
     </div>
   </Section>

@@ -283,6 +283,12 @@ export const quoteServices: QuoteServiceConfig[] = [
   },
 ];
 
+/** Feature flags for quote form options that are not yet public. */
+export const quoteFeatureFlags = {
+  /** Show a refurbished/business-grade condition option on the Buy flow. */
+  showRefurbishedOption: false,
+} as const;
+
 export function getQuoteServiceConfig(key: string | null | undefined): QuoteServiceConfig | undefined {
   if (!key) return undefined;
   return quoteServices.find((service) => service.key === key);

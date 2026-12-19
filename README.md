@@ -58,13 +58,35 @@ Any remaining `[[` token in `dist/` or `src/data/` will be printed with its file
 
 Copy `.env.example` to `.env` for local development (never commit `.env`):
 
-- `TURNSTILE_SITE_KEY`
-- `TURNSTILE_SECRET_KEY`
-- `EMAIL_API_KEY`
-- `LEADS_TO_EMAIL`
-- `FROM_EMAIL`
-- `SHEETS_WEBHOOK_URL` (optional)
+- `TURNSTILE_SITE_KEY` / `PUBLIC_TURNSTILE_SITE_KEY` — Cloudflare Turnstile site key (server + browser widget; set both to the same value)
+- `TURNSTILE_SECRET_KEY` — verifies Turnstile tokens in `functions/api/quote.ts`; leave empty in local dev to skip verification
+- `EMAIL_API_KEY` — Resend API key used by `functions/lib/email.ts`
+- `LEADS_TO_EMAIL` — inbox that receives new quote-request notifications
+- `FROM_EMAIL` — verified sender address for Resend (e.g. `quotes@yourdomain.com`)
+- `SHEETS_WEBHOOK_URL` (optional) — Google Sheets / webhook URL that receives each lead as JSON
+- `QUOTE_RATE_LIMIT_KV` (optional) — bind a Cloudflare KV namespace to rate-limit quote submissions (max 5 per IP per 10 minutes); skipped when unbound
 - `PUBLIC_SITE_ENV` (`staging` or `production`)
+
+## Testing the Quote Form Locally
+
+The site is static; the form posts to a Cloudflare Pages Function in `functions/api/quote.ts`. To run both together:
+
+```bash
+npm run build
+npx wrangler pages dev dist --port 8788
+```
+
+`wrangler pages dev` serves `dist/` and executes the Functions in `functions/` with `.env` values loaded. With `TURNSTILE_SECRET_KEY` and `EMAIL_API_KEY` empty, submissions skip Turnstile verification and email sending is skipped with a logged error — enough to verify the full client flow up to the API call. Set the env vars to test email delivery end-to-end.
+
+To test a single submission manually:
+
+```bash
+curl -X POST http://localhost:8788/api/quote \
+  -H "content-type: application/json" \
+  -d '{"service":"rent","serviceLabel":"IT Equipment Rental","fields":[{"label":"City","value":"Pune"}],"contact":{"name":"Test User","phone":"9876543210","email":"test@example.com","preferredContact":"phone","company":""},"consent":true,"website":"","pageUrl":"http://localhost:8788/get-a-quote/","turnstileToken":""}'
+```
+
+Expected response with no email configured: `{ "ok": false, "error": "Quote service is not configured." }` — set `EMAIL_API_KEY`, `LEADS_TO_EMAIL`, and `FROM_EMAIL` for a full pass.
 
 ## Pre-Launch Checklist
 

@@ -1,0 +1,882 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id?: string;
+}
+
+const { id } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<div class="quote-form rounded-xl border border-slate-200 bg-white shadow-sm" id={id} data-quote-form>
+  <!-- Progress -->
+  <div class="border-b border-slate-100 px-6 py-4 md:px-8">
+    <div class="flex items-center justify-between gap-4">
+      <p class="text-sm font-semibold text-navy" data-qf-progress-text>Step 1 of 3</p>
+      <div class="flex gap-1.5" aria-hidden="true">
+        <span class="h-1.5 w-10 rounded-full bg-brand" data-qf-segment="1"></span>
+        <span class="h-1.5 w-10 rounded-full bg-slate-200" data-qf-segment="2"></span>
+        <span class="h-1.5 w-10 rounded-full bg-slate-200" data-qf-segment="3"></span>
+      </div>
+    </div>
+    <div class="sr-only" aria-live="polite" data-qf-live></div>
+  </div>
+
+  <form data-qf-form-element novalidate class="px-6 py-6 md:px-8 md:py-8">
+    <!-- Honeypot: hidden from users, bots fill it -->
+    <div class="hidden" aria-hidden="true">
+      <label for={`${id ?? 'qf'}-website`}>Website</label>
+      <input type="text" id={`${id ?? 'qf'}-website`} name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <!-- STEP 1: service selection -->
+    <fieldset data-qf-step="1" class="border-0 p-0">
+      <legend class="text-lg font-semibold text-navy">What do you need?</legend>
+      <p class="mt-1 text-sm text-slate-600">Choose the service that best matches your requirement.</p>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2" data-qf-services>
+        <button
+          type="button"
+          class="qf-service-card group flex min-h-[44px] flex-col items-start rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          data-service="rent"
+          aria-pressed="false"
+        >
+          <Icon name="laptop" class="h-6 w-6 text-brand" />
+          <span class="mt-3 text-base font-semibold text-navy">Rent</span>
+          <span class="mt-1 text-sm text-slate-600">Laptops, servers, networking, projectors and more.</span>
+        </button>
+        <button
+          type="button"
+          class="qf-service-card group flex min-h-[44px] flex-col items-start rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          data-service="buy"
+          aria-pressed="false"
+        >
+          <Icon name="shopping-bag" class="h-6 w-6 text-brand" />
+          <span class="mt-3 text-base font-semibold text-navy">Buy</span>
+          <span class="mt-1 text-sm text-slate-600">Purchase business IT hardware outright.</span>
+        </button>
+        <button
+          type="button"
+          class="qf-service-card group flex min-h-[44px] flex-col items-start rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          data-service="configure"
+          aria-pressed="false"
+        >
+          <Icon name="cpu" class="h-6 w-6 text-brand" />
+          <span class="mt-3 text-base font-semibold text-navy">Configure a PC or Workstation</span>
+          <span class="mt-1 text-sm text-slate-600">Custom builds matched to your workload.</span>
+        </button>
+        <button
+          type="button"
+          class="qf-service-card group flex min-h-[44px] flex-col items-start rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          data-service="network"
+          aria-pressed="false"
+        >
+          <Icon name="network" class="h-6 w-6 text-brand" />
+          <span class="mt-3 text-base font-semibold text-navy">Network &amp; Support</span>
+          <span class="mt-1 text-sm text-slate-600">Network setup, management, and support.</span>
+        </button>
+        <button
+          type="button"
+          class="qf-service-card group flex min-h-[44px] flex-col items-start rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          data-service="ewaste"
+          aria-pressed="false"
+        >
+          <Icon name="recycle" class="h-6 w-6 text-brand" />
+          <span class="mt-3 text-base font-semibold text-navy">E-Waste Pickup</span>
+          <span class="mt-1 text-sm text-slate-600">Collection and handover to authorised recyclers.</span>
+        </button>
+      </div>
+      <p class="mt-4 text-sm">
+        <button
+          type="button"
+          class="qf-other-link font-medium text-brand underline-offset-2 hover:underline"
+          data-service="other"
+        >
+          Something else
+        </button>
+        <span class="text-slate-500"> — including CCTV installation or a mixed requirement.</span>
+      </p>
+      <p class="qf-error mt-2 hidden text-sm font-medium text-red-600" data-qf-error="service"></p>
+    </fieldset>
+
+    <!-- STEP 2: service-specific questions (rendered by script) -->
+    <div data-qf-step="2" class="hidden border-0 p-0" data-qf-step2></div>
+
+    <!-- STEP 3: contact details -->
+    <fieldset data-qf-step="3" class="hidden border-0 p-0">
+      <legend class="text-lg font-semibold text-navy">Your details</legend>
+      <p class="mt-1 text-sm text-slate-600">We need these to send your quotation.</p>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for={`${id ?? 'qf'}-name`} class="mb-1.5 block text-sm font-medium text-navy">
+            Name <span class="text-accent" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id={`${id ?? 'qf'}-name`}
+            name="name"
+            required
+            autocomplete="name"
+            class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand"
+            data-required="true"
+          />
+        </div>
+        <div>
+          <label for={`${id ?? 'qf'}-company`} class="mb-1.5 block text-sm font-medium text-navy">
+            Company <span class="font-normal text-slate-500">(optional)</span>
+          </label>
+          <input
+            type="text"
+            id={`${id ?? 'qf'}-company`}
+            name="company"
+            autocomplete="organization"
+            class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand"
+          />
+        </div>
+        <div>
+          <label for={`${id ?? 'qf'}-phone`} class="mb-1.5 block text-sm font-medium text-navy">
+            Phone <span class="text-accent" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="tel"
+            id={`${id ?? 'qf'}-phone`}
+            name="phone"
+            required
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="98765 43210"
+            class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand"
+            data-required="true"
+            data-validate="phone"
+          />
+        </div>
+        <div>
+          <label for={`${id ?? 'qf'}-email`} class="mb-1.5 block text-sm font-medium text-navy">
+            Email <span class="text-accent" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="email"
+            id={`${id ?? 'qf'}-email`}
+            name="email"
+            required
+            autocomplete="email"
+            class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand"
+            data-required="true"
+            data-validate="email"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for={`${id ?? 'qf'}-contact-method`} class="mb-1.5 block text-sm font-medium text-navy">
+            Preferred contact method
+          </label>
+          <select
+            id={`${id ?? 'qf'}-contact-method`}
+            name="preferredContact"
+            class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand"
+          >
+            <option value="phone">Phone</option>
+            <option value="email">Email</option>
+            <option value="whatsapp">WhatsApp</option>
+          </select>
+        </div>
+      </div>
+
+      {turnstileSiteKey && (
+        <div class="cf-turnstile mt-6" data-sitekey={turnstileSiteKey} data-theme="light"></div>
+      )}
+
+      <label class="mt-6 flex items-start gap-3 text-sm text-slate-700">
+        <input
+          type="checkbox"
+          name="consent"
+          class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-brand focus:outline-2 focus:outline-brand"
+          data-required="true"
+        />
+        <span>
+          I agree to the processing of my details as described in the{' '}
+          <a href="/privacy-policy/" class="font-medium text-brand underline-offset-2 hover:underline" target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </a>
+          . <span class="text-accent" aria-hidden="true">*</span>
+        </span>
+      </label>
+      <p class="qf-error mt-2 hidden text-sm font-medium text-red-600" data-qf-error="consent"></p>
+    </fieldset>
+
+    <!-- Navigation -->
+    <div class="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <button
+        type="button"
+        class="hidden min-h-[44px] items-center justify-center rounded-lg border border-navy px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+        data-qf-back
+      >
+        Back
+      </button>
+      <div class="flex flex-col gap-3 sm:ml-auto sm:flex-row">
+        <button
+          type="button"
+          class="hidden min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-navy shadow-sm transition-colors hover:bg-[#e07000] disabled:cursor-not-allowed disabled:opacity-60"
+          data-qf-submit
+        >
+          <span data-qf-submit-label>Submit request</span>
+        </button>
+        <button
+          type="button"
+          class="min-h-[44px] items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-navy shadow-sm transition-colors hover:bg-[#e07000] disabled:cursor-not-allowed disabled:opacity-60"
+          data-qf-next
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+
+    <!-- Form-level error -->
+    <div class="qf-error-banner mt-4 hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" data-qf-banner role="alert"></div>
+  </form>
+</div>
+
+<script>
+  import { buildWhatsAppMessage, quoteWhatsAppHref } from '../lib/quoteMessage';
+  import { quoteFeatureFlags } from '../data/quoteConfig';
+
+  type ServiceKey = 'rent' | 'buy' | 'configure' | 'network' | 'ewaste' | 'other';
+
+  const SERVICE_LABELS: Record<ServiceKey, string> = {
+    rent: 'IT Equipment Rental',
+    buy: 'IT Equipment Purchase',
+    configure: 'Custom PC / Workstation Build',
+    network: 'Network Solutions & Support',
+    ewaste: 'E-Waste Collection',
+    other: 'Other / General Enquiry',
+  };
+
+  const EQUIPMENT_ITEMS: [string, string][] = [
+    ['laptops', 'Laptops'],
+    ['desktops', 'Desktops'],
+    ['workstations', 'Workstations'],
+    ['servers', 'Servers'],
+    ['switches', 'Switches'],
+    ['routers', 'Routers'],
+    ['access-points', 'Access points'],
+    ['projectors', 'Projectors'],
+    ['monitors', 'Monitors'],
+    ['printers-scanners', 'Printers and scanners'],
+    ['other-equipment', 'Other equipment'],
+  ];
+
+  const QUANTITY_BANDS = ['1-5', '6-20', '21-50', '50+'];
+  const DURATION_UNITS = ['days', 'weeks', 'months'];
+
+  const esc = (value: string) =>
+    value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const field = (
+    name: string,
+    label: string,
+    inner: string,
+    opts: { required?: boolean; hint?: string; wide?: boolean } = {},
+  ) => `
+    <div class="${opts.wide ? 'sm:col-span-2' : ''}">
+      <label for="qf-${name}" class="mb-1.5 block text-sm font-medium text-navy">
+        ${esc(label)}${opts.required ? ' <span class="text-accent" aria-hidden="true">*</span>' : ''}
+      </label>
+      ${inner}
+      ${opts.hint ? `<p class="mt-1 text-xs text-slate-500">${esc(opts.hint)}</p>` : ''}
+      <p class="qf-error mt-1 hidden text-sm font-medium text-red-600" data-qf-field-error="${name}"></p>
+    </div>`;
+
+  const textInput = (name: string, opts: { type?: string; placeholder?: string; required?: boolean } = {}) =>
+    `<input type="${opts.type ?? 'text'}" id="qf-${name}" name="${name}" class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand" ${opts.required ? 'data-required="true"' : ''} ${opts.placeholder ? `placeholder="${esc(opts.placeholder)}"` : ''} />`;
+
+  const selectInput = (name: string, options: [string, string][], opts: { required?: boolean; placeholder?: string } = {}) => `
+    <select id="qf-${name}" name="${name}" class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand" ${opts.required ? 'data-required="true"' : ''}>
+      ${opts.placeholder ? `<option value="">${esc(opts.placeholder)}</option>` : ''}
+      ${options.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}
+    </select>`;
+
+  const textareaInput = (name: string, opts: { required?: boolean; placeholder?: string; rows?: number } = {}) =>
+    `<textarea id="qf-${name}" name="${name}" rows="${opts.rows ?? 3}" class="qf-input w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-2 focus:outline-brand" ${opts.required ? 'data-required="true"' : ''} ${opts.placeholder ? `placeholder="${esc(opts.placeholder)}"` : ''}></textarea>`;
+
+  const checkboxGroup = (name: string, items: [string, string][], opts: { required?: boolean } = {}) => `
+    <div class="grid gap-2 sm:grid-cols-2" data-qf-group="${name}" ${opts.required ? 'data-group-required="true"' : ''}>
+      ${items
+        .map(
+          ([v, l]) => `
+        <label class="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-700 has-checked:border-brand has-checked:bg-brand/5">
+          <input type="checkbox" name="${name}" value="${esc(v)}" class="h-4 w-4 rounded border-slate-300 text-brand focus:outline-2 focus:outline-brand" />
+          <span>${esc(l)}</span>
+        </label>`,
+        )
+        .join('')}
+    </div>`;
+
+  // Step 2 markup per service
+  const buyConditionOptions: [string, string][] = [
+    ['new', 'New'],
+    ['no-preference', 'No preference'],
+  ];
+  if (quoteFeatureFlags.showRefurbishedOption) {
+    buyConditionOptions.push(['refurbished', 'Refurbished / business-grade']);
+  }
+
+  const step2Html: Record<ServiceKey, string> = {
+    rent: `
+      <legend class="text-lg font-semibold text-navy">Rental details</legend>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <span class="mb-1.5 block text-sm font-medium text-navy">Equipment to rent <span class="text-accent" aria-hidden="true">*</span></span>
+          ${checkboxGroup('equipment', EQUIPMENT_ITEMS, { required: true })}
+          <p class="qf-error mt-1 hidden text-sm font-medium text-red-600" data-qf-field-error="equipment"></p>
+        </div>
+        ${field('quantity', 'Quantity needed', selectInput('quantity', QUANTITY_BANDS.map((b) => [b, `${b} units`] as [string, string]), { required: true, placeholder: 'Select a range' }))}
+        <div>
+          <span class="mb-1.5 block text-sm font-medium text-navy">Rental duration <span class="text-accent" aria-hidden="true">*</span></span>
+          <div class="grid grid-cols-2 gap-3">
+            ${textInput('durationValue', { type: 'number', placeholder: 'e.g. 3' })}
+            ${selectInput('durationUnit', DURATION_UNITS.map((u) => [u, u] as [string, string]), { placeholder: 'Unit' })}
+          </div>
+          <p class="qf-error mt-1 hidden text-sm font-medium text-red-600" data-qf-field-error="duration"></p>
+        </div>
+        ${field('startDate', 'Expected start date', textInput('startDate', { type: 'date' }))}
+        ${field('city', 'Delivery city', textInput('city', { required: true, placeholder: 'City and state' }))}
+        ${field('notes', 'Anything else we should know?', textareaInput('notes', { placeholder: 'Optional details' }), { wide: true })}
+      </div>`,
+    buy: `
+      <legend class="text-lg font-semibold text-navy">Purchase details</legend>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <span class="mb-1.5 block text-sm font-medium text-navy">Equipment to buy <span class="text-accent" aria-hidden="true">*</span></span>
+          ${checkboxGroup('equipment', EQUIPMENT_ITEMS, { required: true })}
+          <p class="qf-error mt-1 hidden text-sm font-medium text-red-600" data-qf-field-error="equipment"></p>
+        </div>
+        ${field('quantity', 'Quantity needed', selectInput('quantity', QUANTITY_BANDS.map((b) => [b, `${b} units`] as [string, string]), { required: true, placeholder: 'Select a range' }))}
+        ${field('condition', 'Equipment condition', selectInput('condition', buyConditionOptions, { required: true, placeholder: 'Select' }))}
+        ${field('budget', 'Budget range (optional)', textInput('budget', { placeholder: 'e.g. under ₹1 lakh' }))}
+        ${field('city', 'Delivery city', textInput('city', { required: true, placeholder: 'City and state' }))}
+        ${field('notes', 'Target specifications or models', textareaInput('notes', { placeholder: 'Optional details' }), { wide: true })}
+      </div>`,
+    configure: `
+      <legend class="text-lg font-semibold text-navy">Build requirements</legend>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        ${field('useCase', 'Intended use', selectInput('useCase', [
+          ['design-architecture', 'Design / architecture'],
+          ['video-3d', 'Video editing / 3D'],
+          ['engineering-simulation', 'Engineering / simulation'],
+          ['software-development', 'Software development'],
+          ['office-business', 'Office / business'],
+          ['other', 'Other'],
+        ], { required: true, placeholder: 'Select' }))}
+        ${field('systems', 'Number of systems', textInput('systems', { type: 'number', required: true, placeholder: 'e.g. 4' }))}
+        ${field('budget', 'Budget range per system (optional)', textInput('budget', { placeholder: 'e.g. ₹1-1.5 lakh' }))}
+        ${field('reuse', 'Existing components to reuse (optional)', textInput('reuse', { placeholder: 'e.g. RAM, storage drives' }))}
+        ${field('notes', 'Software, monitors, or other requirements', textareaInput('notes', { placeholder: 'Optional details' }), { wide: true })}
+      </div>`,
+    network: `
+      <legend class="text-lg font-semibold text-navy">Network requirement</legend>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        ${field('users', 'Number of users or devices', textInput('users', { type: 'number', required: true, placeholder: 'Approximate count' }))}
+        ${field('siteType', 'Site type', selectInput('siteType', [
+          ['office', 'Office'],
+          ['campus', 'Campus / multi-floor'],
+          ['event', 'Event / temporary site'],
+          ['other', 'Other'],
+        ], { required: true, placeholder: 'Select' }))}
+        ${field('need', 'What is needed', selectInput('need', [
+          ['new-setup', 'New network setup'],
+          ['upgrade', 'Upgrade existing network'],
+          ['management', 'Management and support'],
+          ['rental', 'Equipment rental'],
+        ], { required: true, placeholder: 'Select' }), { wide: true })}
+        ${field('city', 'Site city', textInput('city', { required: true, placeholder: 'City and state' }))}
+        ${field('notes', 'Current setup or specific issues', textareaInput('notes', { placeholder: 'Optional details' }), { wide: true })}
+      </div>`,
+    ewaste: `
+      <legend class="text-lg font-semibold text-navy">E-waste pickup details</legend>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <span class="mb-1.5 block text-sm font-medium text-navy">Equipment types <span class="text-accent" aria-hidden="true">*</span></span>
+          ${checkboxGroup('equipmentTypes', [
+            ['laptops', 'Laptops'],
+            ['desktops', 'Desktops and workstations'],
+            ['servers', 'Servers'],
+            ['networking', 'Networking equipment'],
+            ['monitors', 'Monitors and displays'],
+            ['printers-ups', 'Printers, scanners, and UPS'],
+            ['other-it', 'Other IT peripherals and cables'],
+          ], { required: true })}
+          <p class="qf-error mt-1 hidden text-sm font-medium text-red-600" data-qf-field-error="equipmentTypes"></p>
+        </div>
+        ${field('quantity', 'Approximate quantity', textInput('quantity', { required: true, placeholder: 'e.g. 15 laptops, 5 monitors' }))}
+        ${field('city', 'Pickup city', textInput('city', { required: true, placeholder: 'City and state' }))}
+        ${field('notes', 'Access notes or special handling', textareaInput('notes', { placeholder: 'Optional details' }), { wide: true })}
+      </div>`,
+    other: `
+      <legend class="text-lg font-semibold text-navy">Tell us what you need</legend>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        ${field('requirement', 'Your requirement', textareaInput('requirement', { required: true, placeholder: 'Describe what you need — e.g. CCTV installation, mixed rental and purchase, or a general enquiry' }), { wide: true })}
+        ${field('city', 'City (optional)', textInput('city', { placeholder: 'City and state' }))}
+      </div>`,
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-quote-form]');
+  if (root) initQuoteForm(root);
+
+  function initQuoteForm(rootEl: HTMLElement) {
+    const form = rootEl.querySelector<HTMLFormElement>('[data-qf-form-element]')!;
+    const stepEls = {
+      1: rootEl.querySelector<HTMLElement>('[data-qf-step="1"]')!,
+      2: rootEl.querySelector<HTMLElement>('[data-qf-step="2"]')!,
+      3: rootEl.querySelector<HTMLElement>('[data-qf-step="3"]')!,
+    };
+    const step2El = rootEl.querySelector<HTMLElement>('[data-qf-step2]')!;
+    const progressText = rootEl.querySelector<HTMLElement>('[data-qf-progress-text]')!;
+    const segments = Array.from(rootEl.querySelectorAll<HTMLElement>('[data-qf-segment]'));
+    const backBtn = rootEl.querySelector<HTMLButtonElement>('[data-qf-back]')!;
+    const nextBtn = rootEl.querySelector<HTMLButtonElement>('[data-qf-next]')!;
+    const submitBtn = rootEl.querySelector<HTMLButtonElement>('[data-qf-submit]')!;
+    const submitLabel = rootEl.querySelector<HTMLElement>('[data-qf-submit-label]')!;
+    const liveRegion = rootEl.querySelector<HTMLElement>('[data-qf-live]')!;
+    const banner = rootEl.querySelector<HTMLElement>('[data-qf-banner]')!;
+    const serviceButtons = Array.from(rootEl.querySelectorAll<HTMLButtonElement>('.qf-service-card, .qf-other-link'));
+
+    const state = {
+      step: 1 as 1 | 2 | 3,
+      service: null as ServiceKey | null,
+      answers: {} as Partial<Record<ServiceKey, Record<string, string | string[]>>>,
+    };
+
+    const contact = {
+      name: form.querySelector<HTMLInputElement>('[name="name"]')!,
+      company: form.querySelector<HTMLInputElement>('[name="company"]')!,
+      phone: form.querySelector<HTMLInputElement>('[name="phone"]')!,
+      email: form.querySelector<HTMLInputElement>('[name="email"]')!,
+      preferredContact: form.querySelector<HTMLSelectElement>('[name="preferredContact"]')!,
+      consent: form.querySelector<HTMLInputElement>('[name="consent"]')!,
+      website: form.querySelector<HTMLInputElement>('[name="website"]')!,
+    };
+
+    // --- Query-string preselection (?service=rent&item=laptops) ---
+    const params = new URLSearchParams(window.location.search);
+    const paramService = params.get('service') as ServiceKey | null;
+    const paramItem = params.get('item');
+    if (paramService && paramService in SERVICE_LABELS) {
+      state.service = paramService;
+      state.step = 2;
+    }
+
+    function announce(message: string) {
+      liveRegion.textContent = message;
+    }
+
+    function showBanner(message: string, whatsappFallback = false) {
+      banner.textContent = message;
+      if (whatsappFallback && state.service) {
+        const wa = document.createElement('a');
+        wa.href = quoteWhatsAppHref(buildWhatsAppMessage(SERVICE_LABELS[state.service], collectFields(), collectContact()));
+        wa.target = '_blank';
+        wa.rel = 'noopener noreferrer';
+        wa.className = 'ml-2 font-semibold text-brand underline';
+        wa.textContent = 'Prefer WhatsApp?';
+        banner.appendChild(wa);
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      banner.classList.add('hidden');
+      banner.textContent = '';
+    }
+
+    function setStep(n: 1 | 2 | 3) {
+      state.step = n;
+      for (const [key, el] of Object.entries(stepEls) as [string, HTMLElement][]) {
+        el.classList.toggle('hidden', Number(key) !== n);
+      }
+      progressText.textContent = `Step ${n} of 3`;
+      segments.forEach((seg, i) => {
+        seg.classList.toggle('bg-brand', i + 1 <= n);
+        seg.classList.toggle('bg-slate-200', i + 1 > n);
+      });
+      backBtn.classList.toggle('hidden', n === 1);
+      backBtn.classList.toggle('flex', n !== 1);
+      nextBtn.classList.toggle('hidden', n === 3);
+      submitBtn.classList.toggle('hidden', n !== 3);
+      hideBanner();
+      announce(`Step ${n} of 3`);
+      const heading = stepEls[n].querySelector('legend');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus();
+    }
+
+    function selectService(key: ServiceKey) {
+      state.service = key;
+      serviceButtons.forEach((btn) => {
+        const active = btn.dataset.service === key;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-brand', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-brand/30', active);
+        btn.classList.toggle('bg-brand/5', active);
+      });
+      rootEl.querySelector<HTMLElement>('[data-qf-error="service"]')?.classList.add('hidden');
+    }
+
+    serviceButtons.forEach((btn) => {
+      btn.addEventListener('click', () => selectService(btn.dataset.service as ServiceKey));
+    });
+
+    // --- Step 2 rendering ---
+    function renderStep2() {
+      if (!state.service) return;
+      step2El.innerHTML = `<fieldset class="border-0 p-0">${step2Html[state.service]}</fieldset>`;
+      restoreStep2();
+      if (paramItem) applyParamItem();
+    }
+
+    function applyParamItem() {
+      if (!paramItem) return;
+      const match = step2El.querySelector<HTMLInputElement>(`input[type="checkbox"][value="${CSS.escape(paramItem)}"]`);
+      if (match) {
+        match.checked = true;
+        saveStep2Answers();
+      }
+    }
+
+    function restoreStep2() {
+      const saved = state.answers[state.service!];
+      if (!saved) return;
+      step2El.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
+        const name = el.name;
+        if (!name) return;
+        const value = saved[name];
+        if (value === undefined) return;
+        if (el instanceof HTMLInputElement && el.type === 'checkbox') {
+          el.checked = Array.isArray(value) ? value.includes(el.value) : value === el.value;
+        } else if (el instanceof HTMLSelectElement || el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+          el.value = Array.isArray(value) ? value.join(', ') : String(value);
+        }
+      });
+    }
+
+    function collectStep2(): Record<string, string | string[]> {
+      const out: Record<string, string | string[]> = {};
+      const groups: Record<string, string[]> = {};
+      step2El.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
+        const name = el.name;
+        if (!name) return;
+        if (el instanceof HTMLInputElement && el.type === 'checkbox') {
+          (groups[name] ??= []).push(el.checked ? el.value : '');
+        } else if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) {
+          out[name] = el.value.trim();
+        }
+      });
+      Object.entries(groups).forEach(([name, values]) => {
+        out[name] = values.filter(Boolean);
+      });
+      // Merge duration value+unit into a readable field
+      if (out.durationValue || out.durationUnit) {
+        out.duration = [out.durationValue, out.durationUnit].filter(Boolean).join(' ');
+        delete out.durationValue;
+        delete out.durationUnit;
+      }
+      return out;
+    }
+
+    function saveStep2Answers() {
+      if (!state.service) return;
+      state.answers[state.service] = collectStep2();
+    }
+
+    step2El.addEventListener('input', saveStep2Answers);
+    step2El.addEventListener('change', saveStep2Answers);
+
+    // --- Validation ---
+    function setError(el: HTMLElement | null, message: string | null) {
+      if (!el) return;
+      const slot = el.closest('div')?.querySelector<HTMLElement>('[data-qf-field-error]')
+        ?? el.parentElement?.querySelector<HTMLElement>('[data-qf-field-error]');
+      if (!slot) return;
+      if (message) {
+        slot.textContent = message;
+        slot.classList.remove('hidden');
+        el.classList.add('border-red-500');
+        el.setAttribute('aria-invalid', 'true');
+      } else {
+        slot.classList.add('hidden');
+        slot.textContent = '';
+        el.classList.remove('border-red-500');
+        el.removeAttribute('aria-invalid');
+      }
+    }
+
+    function clearStepErrors(container: HTMLElement) {
+      container.querySelectorAll<HTMLElement>('.qf-error').forEach((el) => el.classList.add('hidden'));
+      container.querySelectorAll<HTMLElement>('.qf-input, input[type="checkbox"]').forEach((el) => {
+        el.classList.remove('border-red-500');
+        el.removeAttribute('aria-invalid');
+      });
+    }
+
+    function validateStep2(): boolean {
+      clearStepErrors(step2El);
+      let ok = true;
+      let errorCount = 0;
+
+      // Required text/select/textarea inputs
+      step2El.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-required="true"]').forEach((el) => {
+        if (el instanceof HTMLInputElement && el.type === 'checkbox') return;
+        if (!el.value.trim()) {
+          ok = false;
+          errorCount++;
+          setError(el as HTMLElement, 'This field is required.');
+        }
+      });
+
+      // Required checkbox groups
+      step2El.querySelectorAll<HTMLElement>('[data-group-required="true"]').forEach((group) => {
+        const name = group.dataset.qfGroup!;
+        const anyChecked = Array.from(group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')).some((c) => c.checked);
+        const slot = step2El.querySelector<HTMLElement>(`[data-qf-field-error="${name}"]`);
+        if (!anyChecked) {
+          ok = false;
+          errorCount++;
+          if (slot) {
+            slot.textContent = 'Select at least one option.';
+            slot.classList.remove('hidden');
+          }
+        }
+      });
+
+      // Duration pair (rent): both value and unit required together
+      const durationValue = step2El.querySelector<HTMLInputElement>('[name="durationValue"]');
+      const durationUnit = step2El.querySelector<HTMLSelectElement>('[name="durationUnit"]');
+      if (durationValue && durationUnit && (!durationValue.value.trim() || !durationUnit.value)) {
+        ok = false;
+        errorCount++;
+        const slot = step2El.querySelector<HTMLElement>('[data-qf-field-error="duration"]');
+        if (slot) {
+          slot.textContent = 'Enter a duration value and unit.';
+          slot.classList.remove('hidden');
+        }
+      }
+
+      if (!ok) announce(`Please complete the highlighted fields. ${errorCount} ${errorCount === 1 ? 'error' : 'errors'} found.`);
+      return ok;
+    }
+
+    function isValidPhone(value: string): boolean {
+      const digits = value.replace(/[^\d]/g, '');
+      const national = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+      return /^[6-9]\d{9}$/.test(national);
+    }
+
+    function isValidEmail(value: string): boolean {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+    }
+
+    function validateStep3(): boolean {
+      clearStepErrors(stepEls[3]);
+      let ok = true;
+      let errorCount = 0;
+
+      const checks: [HTMLElement, string | null][] = [
+        [contact.name, contact.name.value.trim() ? null : 'Name is required.'],
+        [contact.phone, isValidPhone(contact.phone.value) ? null : 'Enter a valid Indian phone number (10 digits, optional +91).'],
+        [contact.email, isValidEmail(contact.email.value) ? null : 'Enter a valid email address.'],
+        [contact.consent, contact.consent.checked ? null : 'Please accept the privacy policy to continue.'],
+      ];
+
+      checks.forEach(([el, message]) => {
+        if (message) {
+          ok = false;
+          errorCount++;
+          setError(el, message);
+        }
+      });
+
+      if (turnstileSiteKey) {
+        const tokenInput = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+        if (!tokenInput?.value) {
+          ok = false;
+          errorCount++;
+          showBanner('Please complete the verification check before submitting.');
+        }
+      }
+
+      if (!ok) announce(`Please fix the highlighted fields. ${errorCount} ${errorCount === 1 ? 'error' : 'errors'} found.`);
+      return ok;
+    }
+
+    // --- Field collection for payload ---
+    const STEP2_LABELS: Record<ServiceKey, Record<string, string>> = {
+      rent: { equipment: 'Equipment', quantity: 'Quantity', duration: 'Duration', startDate: 'Start date', city: 'City', notes: 'Notes' },
+      buy: { equipment: 'Equipment', quantity: 'Quantity', condition: 'Condition', budget: 'Budget', city: 'City', notes: 'Notes' },
+      configure: { useCase: 'Intended use', systems: 'Systems', budget: 'Budget', reuse: 'Reuse', notes: 'Notes' },
+      network: { users: 'Users/devices', siteType: 'Site type', need: 'Need', city: 'City', notes: 'Notes' },
+      ewaste: { equipmentTypes: 'Equipment types', quantity: 'Quantity', city: 'City', notes: 'Notes' },
+      other: { requirement: 'Requirement', city: 'City' },
+    };
+
+    function labelize(value: string): string {
+      return value
+        .split(/[-\s]+/)
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    }
+
+    function collectFields(): { label: string; value: string }[] {
+      if (!state.service) return [];
+      const answers = state.answers[state.service] ?? {};
+      const labels = STEP2_LABELS[state.service];
+      const entries: { label: string; value: string }[] = [];
+      Object.entries(answers).forEach(([key, value]) => {
+        if (key === 'website') return;
+        const raw = Array.isArray(value) ? value.filter(Boolean).join(', ') : String(value);
+        if (!raw) return;
+        const readable = Array.isArray(value) && value.length > 1 ? value.map(labelize).join(', ') : raw;
+        entries.push({ label: labels[key] ?? labelize(key), value: readable });
+      });
+      return entries;
+    }
+
+    function collectContact() {
+      return {
+        name: contact.name.value.trim(),
+        company: contact.company.value.trim(),
+        phone: contact.phone.value.trim(),
+        email: contact.email.value.trim(),
+        preferredContact: contact.preferredContact.value,
+      };
+    }
+
+    // --- Navigation ---
+    nextBtn.addEventListener('click', () => {
+      if (state.step === 1) {
+        if (!state.service) {
+          const err = rootEl.querySelector<HTMLElement>('[data-qf-error="service"]');
+          if (err) {
+            err.textContent = 'Please select a service to continue.';
+            err.classList.remove('hidden');
+          }
+          announce('Please select a service to continue.');
+          return;
+        }
+        saveStep2AnswersSafe();
+        renderStep2();
+        setStep(2);
+        return;
+      }
+      if (state.step === 2) {
+        if (!validateStep2()) return;
+        saveStep2Answers();
+        setStep(3);
+      }
+    });
+
+    function saveStep2AnswersSafe() {
+      if (state.step === 2 && state.service) saveStep2Answers();
+    }
+
+    backBtn.addEventListener('click', () => {
+      if (state.step === 3) {
+        setStep(2);
+        renderStep2();
+      } else if (state.step === 2) {
+        setStep(1);
+      }
+    });
+
+    // "Prefer WhatsApp?" fallback link on step 3 area — placed near submit via banner only; also add persistent link
+    const waWrap = document.createElement('div');
+    waWrap.className = 'mt-4 text-sm';
+    waWrap.innerHTML = `<a href="#" class="font-medium text-brand underline-offset-2 hover:underline" data-qf-whatsapp>Prefer WhatsApp?</a>`;
+    submitBtn.parentElement?.parentElement?.appendChild(waWrap);
+    waWrap.querySelector('a')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.open(
+        quoteWhatsAppHref(buildWhatsAppMessage(state.service ? SERVICE_LABELS[state.service] : 'a quote', collectFields(), collectContact())),
+        '_blank',
+        'noopener noreferrer',
+      );
+    });
+
+    // --- Submit ---
+    submitBtn.addEventListener('click', async () => {
+      if (state.step !== 3 || !state.service) return;
+      hideBanner();
+      if (!validateStep3()) return;
+
+      const payload = {
+        service: state.service,
+        serviceLabel: SERVICE_LABELS[state.service],
+        fields: collectFields(),
+        contact: collectContact(),
+        consent: contact.consent.checked,
+        website: contact.website.value,
+        pageUrl: window.location.href,
+        turnstileToken:
+          form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]')?.value ?? '',
+      };
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/api/quote', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (res.ok && data.ok) {
+          const w = window as unknown as {
+            dataLayer?: Record<string, unknown>[];
+            gtag?: (...args: unknown[]) => void;
+          };
+          w.dataLayer?.push({ event: 'form_submit', service: state.service });
+          w.gtag?.('event', 'form_submit', { service: state.service });
+          window.location.href = '/thank-you/';
+          return;
+        }
+        showBanner(data.error || 'Something went wrong. Please try again or use WhatsApp.', true);
+      } catch {
+        showBanner('Could not reach the server. Please try again or use WhatsApp.', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Submit request';
+        // Reset Turnstile so a fresh token is issued for retry
+        const turnstile = (window as unknown as { turnstile?: { reset: () => void } }).turnstile;
+        turnstile?.reset();
+      }
+    });
+
+    // Load Turnstile script only when a site key is configured
+    if (turnstileSiteKey) {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    // Initial state
+    if (state.step === 2 && state.service) {
+      renderStep2();
+      setStep(2);
+    } else {
+      setStep(1);
+    }
+  }
+</script>
+
+<style>
+  .quote-form .qf-service-card[aria-pressed='true'] {
+    border-color: var(--color-brand, #1f5fd6);
+    box-shadow: 0 0 0 2px rgb(31 95 214 / 0.25);
+    background-color: rgb(31 95 214 / 0.05);
+  }
+  .qf-error:not(.hidden) {
+    display: block;
+  }
+</style>
