@@ -1,0 +1,176 @@
+---
+import Logo from './Logo.astro';
+import { siteConfig } from '../data/site';
+import {
+  cctvLink,
+  footerCompanyLinks,
+  footerLegalLinks,
+  footerServicesLinks,
+} from '../lib/navigation';
+import { formatAddress, isPlaceholder } from '../lib/schema';
+
+const currentYear = new Date().getFullYear();
+const formattedAddress = formatAddress();
+const phoneIsPlaceholder = isPlaceholder(siteConfig.phone);
+const emailIsPlaceholder = isPlaceholder(siteConfig.email);
+const phoneHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`;
+
+const socialItems = [
+  { key: 'linkedin', label: 'LinkedIn', url: siteConfig.social.linkedin },
+  { key: 'facebook', label: 'Facebook', url: siteConfig.social.facebook },
+  { key: 'instagram', label: 'Instagram', url: siteConfig.social.instagram },
+  { key: 'youtube', label: 'YouTube', url: siteConfig.social.youtube },
+  { key: 'x', label: 'X', url: siteConfig.social.x },
+].filter((item) => !isPlaceholder(item.url));
+---
+
+<footer class="bg-navy text-white pb-24 md:pb-10">
+  <div class="container pt-14 pb-10">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a
+          href="/"
+          class="inline-flex min-h-[44px] items-center rounded-xl bg-white px-4 py-2.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
+          aria-label={`${siteConfig.name} home`}
+        >
+          <Logo variant="footer" />
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
+          Business IT equipment rental, sales, PC and workstation configuration, network solutions,
+          and e-waste collection and handover to authorised recyclers.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold tracking-wider text-white uppercase">Services</h2>
+        <ul class="mt-4 space-y-1">
+          {footerServicesLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex min-h-[44px] items-center text-sm text-slate-300 transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold tracking-wider text-white uppercase">Company</h2>
+        <ul class="mt-4 space-y-1">
+          {footerCompanyLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex min-h-[44px] items-center text-sm text-slate-300 transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold tracking-wider text-white uppercase">Legal</h2>
+        <ul class="mt-4 space-y-1">
+          {footerLegalLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex min-h-[44px] items-center text-sm text-slate-300 transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-xs text-slate-400">
+          Other services:{' '}
+          <a
+            href={cctvLink.href}
+            class="underline decoration-slate-500 underline-offset-2 hover:text-white"
+          >
+            {cctvLink.label}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-white/15 pt-8">
+      <div class="flex flex-col gap-4 text-sm text-slate-300 md:flex-row md:items-start md:justify-between">
+        <div class="space-y-2">
+          <p class="text-white">
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
+          </p>
+          <p>Registered office: {formattedAddress}</p>
+          <div class="flex flex-wrap gap-x-6 gap-y-1">
+            <span>
+              Phone:{' '}
+              {phoneIsPlaceholder ? (
+                <span>{siteConfig.phone}</span>
+              ) : (
+                <a href={phoneHref} class="underline underline-offset-2 hover:text-white">
+                  {siteConfig.phone}
+                </a>
+              )}
+            </span>
+            <span>
+              Email:{' '}
+              {emailIsPlaceholder ? (
+                <span>{siteConfig.email}</span>
+              ) : (
+                <a href={`mailto:${siteConfig.email}`} class="underline underline-offset-2 hover:text-white">
+                  {siteConfig.email}
+                </a>
+              )}
+            </span>
+            <span>GST: {siteConfig.gstNumber}</span>
+          </div>
+        </div>
+
+        {socialItems.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2" aria-label="Social links">
+            {socialItems.map((item) => (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/20 text-slate-200 transition-colors hover:border-white hover:bg-white/10 hover:text-white"
+              >
+                {item.key === 'linkedin' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                )}
+                {item.key === 'facebook' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                  </svg>
+                )}
+                {item.key === 'instagram' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                  </svg>
+                )}
+                {item.key === 'youtube' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+                  </svg>
+                )}
+                {item.key === 'x' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                )}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</footer>

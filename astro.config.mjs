@@ -2,11 +2,21 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const SITE_URL = 'https://www.rentroxitsolutions.com';
+const EXCLUDED_PATHS = new Set(['/thank-you/', '/thank-you', '/404/', '/404']);
+
 export default defineConfig({
-  site: 'https://www.rentroxitsolutions.com',
+  site: SITE_URL,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return !EXCLUDED_PATHS.has(pathname);
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

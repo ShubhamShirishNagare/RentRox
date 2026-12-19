@@ -1,0 +1,51 @@
+---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { siteConfig } from '../data/site';
+import { toAbsoluteUrl } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, canonicalPath, ogImage, noindex = false } = Astro.props;
+
+const canonicalUrl = toAbsoluteUrl(canonicalPath);
+const isProduction = import.meta.env.PUBLIC_SITE_ENV === 'production';
+const shouldNoindex = noindex || !isProduction;
+const robotsContent = shouldNoindex ? 'noindex, nofollow' : 'index, follow';
+
+const hasCustomOgImage = Boolean(ogImage);
+const absoluteOgImage = ogImage ? toAbsoluteUrl(ogImage) : undefined;
+
+const hasFaviconIco = existsSync(path.resolve('public/favicon/favicon.ico'));
+const hasFaviconSvg = existsSync(path.resolve('public/favicon/favicon.svg'));
+const hasAppleTouchIcon = existsSync(path.resolve('public/favicon/apple-touch-icon.png'));
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+<meta name="theme-color" content="#0B1F3A" />
+<link rel="canonical" href={canonicalUrl} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+{absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+
+<meta name="twitter:card" content={hasCustomOgImage ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+
+{hasFaviconSvg && <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />}
+{hasFaviconIco && <link rel="icon" href="/favicon/favicon.ico" sizes="any" />}
+{hasAppleTouchIcon && <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />}

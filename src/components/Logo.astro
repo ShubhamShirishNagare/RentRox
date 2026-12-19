@@ -1,0 +1,32 @@
+---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  variant?: 'header' | 'footer';
+}
+
+const { variant = 'header' } = Astro.props;
+const hasLogoImage = existsSync(path.resolve('public/images/logo.jpg'));
+const imgClass = variant === 'footer' ? 'h-9 w-auto object-contain' : 'h-10 w-auto object-contain';
+---
+
+{hasLogoImage ? (
+  <img
+    src="/images/logo.jpg"
+    alt={`${siteConfig.name} — ${siteConfig.descriptor}`}
+    width="160"
+    height="44"
+    class={imgClass}
+    loading={variant === 'header' ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+) : (
+  <span class="inline-flex flex-col leading-none">
+    <span class="text-xl font-bold tracking-tight text-navy">{siteConfig.name}</span>
+    <span class="mt-0.5 text-[10px] font-medium tracking-wide text-brand uppercase">
+      {siteConfig.descriptor}
+    </span>
+  </span>
+)}

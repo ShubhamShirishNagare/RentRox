@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import StickyQuoteBar from '../components/StickyQuoteBar.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import {
+  breadcrumbSchema,
+  organizationSchema,
+  type BreadcrumbItem,
+  type JsonLdObject,
+} from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  noindex?: boolean;
+  schema?: JsonLdObject[];
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  noindex = false,
+  schema = [],
+  breadcrumbs = [],
+} = Astro.props;
+
+const jsonLdItems: JsonLdObject[] = [organizationSchema()];
+if (breadcrumbs.length > 0) {
+  jsonLdItems.push(breadcrumbSchema(breadcrumbs));
+}
+if (schema.length > 0) {
+  jsonLdItems.push(...schema);
+}
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SEO
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage={ogImage}
+      noindex={noindex}
+    />
+    <JsonLd data={jsonLdItems} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-navy antialiased">
+    <a
+      href="#main-content"
+      class="sr-only fixed top-3 left-3 z-[60] rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-lg focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+    >
+      Skip to main content
+    </a>
+
+    <Header currentPath={canonicalPath} />
+
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+      {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+      <slot />
+    </main>
+
+    <Footer />
+    <StickyQuoteBar />
+    <WhatsAppButton />
+  </body>
+</html>

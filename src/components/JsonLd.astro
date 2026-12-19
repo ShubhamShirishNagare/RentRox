@@ -1,0 +1,20 @@
+---
+import type { JsonLdObject } from '../lib/schema';
+
+interface Props {
+  data: JsonLdObject | JsonLdObject[];
+}
+
+const { data } = Astro.props;
+const items = (Array.isArray(data) ? data : [data]).filter(
+  (entry): entry is JsonLdObject => Boolean(entry && typeof entry === 'object'),
+);
+
+function safeJsonLd(entry: JsonLdObject): string {
+  return JSON.stringify(entry).replace(/</g, '\\u003c');
+}
+---
+
+{items.map((item) => (
+  <script is:inline type="application/ld+json" set:html={safeJsonLd(item)} />
+))}
