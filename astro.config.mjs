@@ -10,6 +10,8 @@ const EXCLUDED_PATHS = new Set([
   '/404',
   '/styleguide/',
   '/styleguide',
+  '/get-a-quote/',
+  '/get-a-quote',
 ]);
 
 export default defineConfig({

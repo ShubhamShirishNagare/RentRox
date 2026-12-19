@@ -9,7 +9,12 @@ const { id } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 
-<div class="quote-form rounded-xl border border-slate-200 bg-white shadow-sm" id={id} data-quote-form>
+<div
+  class="quote-form rounded-xl border border-slate-200 bg-white shadow-sm"
+  id={id}
+  data-quote-form
+  data-turnstile-key={turnstileSiteKey}
+>
   <!-- Progress -->
   <div class="border-b border-slate-100 px-6 py-4 md:px-8">
     <div class="flex items-center justify-between gap-4">
@@ -423,6 +428,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   if (root) initQuoteForm(root);
 
   function initQuoteForm(rootEl: HTMLElement) {
+    const turnstileSiteKey = rootEl.dataset.turnstileKey ?? '';
     const form = rootEl.querySelector<HTMLFormElement>('[data-qf-form-element]')!;
     const stepEls = {
       1: rootEl.querySelector<HTMLElement>('[data-qf-step="1"]')!,

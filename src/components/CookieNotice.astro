@@ -1,0 +1,61 @@
+<div
+  id="cookie-notice"
+  class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-slate-200 bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(11,31,58,0.12)]"
+  role="region"
+  aria-label="Cookie consent"
+  data-cookie-notice
+>
+  <div class="container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-slate-700">
+      We use analytics cookies to understand how the site is used and improve it.
+      See our <a href="/privacy-policy/" class="font-medium text-brand underline underline-offset-2">Privacy Policy</a>.
+    </p>
+    <div class="flex shrink-0 gap-2">
+      <button
+        type="button"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-navy hover:bg-surface-muted"
+        data-consent="declined"
+      >
+        Decline
+      </button>
+      <button
+        type="button"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90"
+        data-consent="accepted"
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const consentKey = 'rr-analytics-consent';
+    const notice = document.querySelector('[data-cookie-notice]');
+    if (!notice) return;
+
+    let stored = null;
+    try {
+      stored = localStorage.getItem(consentKey);
+    } catch (e) {
+      stored = null;
+    }
+    if (stored) return;
+
+    notice.classList.remove('hidden');
+
+    notice.querySelectorAll('[data-consent]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-consent');
+        try {
+          localStorage.setItem(consentKey, value);
+        } catch (e) {
+          /* storage unavailable */
+        }
+        notice.classList.add('hidden');
+        window.dispatchEvent(new CustomEvent('rr:consent', { detail: value }));
+      });
+    });
+  })();
+</script>

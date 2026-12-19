@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import inter400Woff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import SEO from '../components/SEO.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Header from '../components/Header.astro';
@@ -7,6 +8,8 @@ import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import StickyQuoteBar from '../components/StickyQuoteBar.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import CookieNotice from '../components/CookieNotice.astro';
+import { siteConfig } from '../data/site';
 import {
   breadcrumbSchema,
   organizationSchema,
@@ -38,6 +41,8 @@ const {
   robots,
 } = Astro.props;
 
+const gaId = siteConfig.googleAnalyticsId.trim();
+
 const jsonLdItems: JsonLdObject[] = [organizationSchema(localBusiness)];
 if (breadcrumbs.length > 0) {
   jsonLdItems.push(breadcrumbSchema(breadcrumbs));
@@ -52,6 +57,7 @@ if (schema.length > 0) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href={inter400Woff2} as="font" type="font/woff2" crossorigin />
     <SEO
       title={title}
       description={description}
@@ -80,5 +86,85 @@ if (schema.length > 0) {
     <Footer />
     <StickyQuoteBar />
     <WhatsAppButton />
+    {gaId && <meta name="rr-ga-id" content={gaId} />}
+    {gaId && <CookieNotice />}
+    {gaId && (
+      <script>
+        (() => {
+          const CONSENT_KEY = 'rr-analytics-consent';
+          const gaId = document.querySelector<HTMLMetaElement>('meta[name="rr-ga-id"]')?.content ?? '';
+          if (!gaId) return;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function gtag() {
+            window.dataLayer.push(arguments);
+          };
+
+          let loaded = false;
+          let scheduled = false;
+
+          function consentValue() {
+            try {
+              return localStorage.getItem(CONSENT_KEY);
+            } catch (e) {
+              return null;
+            }
+          }
+
+          function loadGA() {
+            if (loaded || consentValue() !== 'accepted') return;
+            loaded = true;
+            const s = document.createElement('script');
+            s.async = true;
+            s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+            document.head.appendChild(s);
+            window.gtag('js', new Date());
+            window.gtag('config', gaId, { anonymize_ip: true });
+          }
+
+          function scheduleLoad() {
+            if (scheduled) return;
+            scheduled = true;
+            const trigger = () => {
+              window.removeEventListener('pointerdown', trigger);
+              window.removeEventListener('keydown', trigger);
+              window.removeEventListener('scroll', trigger);
+              loadGA();
+            };
+            window.addEventListener('pointerdown', trigger, { once: true });
+            window.addEventListener('keydown', trigger, { once: true });
+            window.addEventListener('scroll', trigger, { once: true, passive: true });
+            if ('requestIdleCallback' in window) {
+              window.requestIdleCallback(loadGA, { timeout: 4000 });
+            } else {
+              setTimeout(loadGA, 4000);
+            }
+          }
+
+          if (consentValue() === 'accepted') {
+            scheduleLoad();
+          }
+          window.addEventListener('rr:consent', (event) => {
+            if (event.detail === 'accepted') scheduleLoad();
+          });
+
+          // Delegated event tracking: [data-event] values, tel: links, quote CTAs.
+          document.addEventListener('click', (event) => {
+            if (!loaded) return;
+            const target = event.target instanceof Element ? event.target : null;
+            if (!target) return;
+            const el = target.closest('[data-event], a[href^="tel:"], a[href*="/get-a-quote"]');
+            if (!el) return;
+            const dataEvent = el.getAttribute('data-event');
+            if (dataEvent) {
+              window.gtag('event', dataEvent);
+            } else if (el.tagName === 'A' && el.getAttribute('href')?.startsWith('tel:')) {
+              window.gtag('event', 'phone_click');
+            } else {
+              window.gtag('event', 'quote_cta_click');
+            }
+          });
+        })();
+      </script>
+    )}
   </body>
 </html>
