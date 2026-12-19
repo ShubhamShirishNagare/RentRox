@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import FeatureList, { type FeatureItem } from '../../components/FeatureList.astro';
+import StepsList, { type StepItem } from '../../components/StepsList.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedLinks, { type RelatedLinkItem } from '../../components/RelatedLinks.astro';
+import { serviceSchema, faqSchema, getWhatsAppHref } from '../../lib/schema';
+import { faqsByGroup } from '../../data/faqs';
+import { siteConfig } from '../../data/site';
+
+const pageTitle = 'IT Equipment Sales & Reselling | RENTROX';
+const pageDescription =
+  'Buy laptops, desktops, workstations, servers, networking equipment and peripherals from RENTROX. Quote-based pricing, bulk orders and corporate invoicing.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'IT Sales & Reselling', href: '/buy/' },
+];
+
+const quoteHref = '/get-a-quote/?service=buy';
+const { href: whatsappHref, external: whatsappExternal } = getWhatsAppHref();
+
+const purchasableCategories: { name: string; description: string; href: string; icon: string }[] = [
+  {
+    name: 'Laptops and Desktops',
+    description: 'Business laptops and desktop PCs for office teams, new hires, and everyday productivity work.',
+    href: '/rent/laptops/',
+    icon: 'laptop',
+  },
+  {
+    name: 'Workstations',
+    description: 'Configured systems for design, engineering, video, and development workloads.',
+    href: '/build/',
+    icon: 'cpu',
+  },
+  {
+    name: 'Servers',
+    description: 'Tower and rack servers for on-premises infrastructure, storage, and applications.',
+    href: '/rent/servers/',
+    icon: 'server',
+  },
+  {
+    name: 'Networking Equipment',
+    description: 'Switches, routers, and access points for office and site connectivity.',
+    href: '/rent/networking-equipment/',
+    icon: 'network',
+  },
+  {
+    name: 'Projectors and Event Hardware',
+    description: 'Presentation and event equipment for boardrooms, conferences, and training rooms.',
+    href: '/rent/projectors-events/',
+    icon: 'projector',
+  },
+  {
+    name: 'Peripherals',
+    description: 'Monitors, printers, UPS units, docks, keyboards, mice, webcams, and headsets.',
+    href: '/rent/peripherals/',
+    icon: 'peripherals',
+  },
+];
+
+const sourcingSteps: StepItem[] = [
+  {
+    title: 'Share your requirement',
+    text: 'Tell us the equipment categories, quantities, target specifications or preferred models, and delivery location.',
+  },
+  {
+    title: 'Receive a quotation',
+    text: 'We confirm current availability and supplier pricing, then share an itemised quote with specifications and terms.',
+  },
+  {
+    title: 'Review and approve',
+    text: 'Your procurement or IT team reviews the quotation, confirms any adjustments, and approves the order.',
+  },
+  {
+    title: 'Delivery and handover',
+    text: 'Equipment is dispatched or configured as agreed, with documentation and support contact details provided.',
+  },
+];
+
+const buyBenefits: FeatureItem[] = [
+  {
+    icon: 'layers',
+    title: 'One point of contact for mixed orders',
+    text: 'Source laptops, servers, networking gear, and peripherals through a single quotation instead of managing multiple vendors.',
+  },
+  {
+    icon: 'file-text',
+    title: 'Itemised quotations for procurement',
+    text: 'Quotes list each item with its specification so purchase orders and internal approvals move faster.',
+  },
+  {
+    icon: 'sliders',
+    title: 'Specified or equivalent options',
+    text: 'Share exact model requirements or describe the workload, and we will propose suitable configurations within your budget.',
+  },
+  {
+    icon: 'clock',
+    title: 'Bulk and phased orders',
+    text: 'Large orders and multi-phase rollouts can be scoped so deliveries align with your hiring or deployment schedule.',
+  },
+  {
+    icon: 'wrench',
+    title: 'Warranty terms stated upfront',
+    text: 'Warranty coverage for each quoted item is described on the quotation before you place the order.',
+  },
+  {
+    icon: 'shield',
+    title: 'Corporate invoicing',
+    text: 'Billing details, GST invoicing, and payment terms are confirmed during quotation for company purchases.',
+  },
+];
+
+const faqs = faqsByGroup.buy;
+
+const relatedLinks: RelatedLinkItem[] = [
+  { label: 'IT Equipment Rental', href: '/rent/', description: 'Rent instead of buy for short-term or variable demand.' },
+  { label: 'Custom PC & Workstation Builds', href: '/build/', description: 'Configured systems for specific workloads.' },
+  { label: 'Network Solutions & Management', href: '/network-support/', description: 'Networking setup and ongoing support.' },
+  { label: 'E-Waste Collection', href: '/e-waste/', description: 'Collection and handover of retired IT equipment.' },
+];
+
+const schema = [
+  serviceSchema('IT Sales & Reselling', 'Quote-based sale and resale of laptops, desktops, workstations, servers, networking equipment, projectors, and peripherals for businesses.', '/buy/'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/buy/"
+  schema={schema}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero -->
+  <PageHero
+    eyebrow="IT Sales & Reselling"
+    title="IT Equipment Sales & Reselling"
+    intro="RENTROX supplies business IT hardware for outright purchase — laptops, desktops, workstations, servers, networking equipment, projectors, and peripherals. Every order is quoted itemised so procurement can review specifications, pricing, and terms before approving."
+    primaryCta={{ label: 'Get a Quote', href: quoteHref }}
+    secondaryCta={{
+      label: 'Chat on WhatsApp',
+      href: whatsappHref,
+      external: whatsappExternal,
+      dataEvent: 'whatsapp_click',
+    }}
+    image={{
+      icon: 'shopping-bag',
+      label: 'Business IT equipment for purchase',
+      alt: 'Business IT equipment including laptops, servers, and networking hardware available for purchase',
+    }}
+  />
+
+  <!-- What you can purchase -->
+  <Section
+    background="grey"
+    eyebrow="Catalogue"
+    title="What you can purchase"
+    intro="RENTROX covers the full range of business IT hardware. Each category can be quoted individually or combined into a single order."
+  >
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {purchasableCategories.map((category) => (
+        <div class="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-muted text-brand">
+            <Icon name={category.icon} class="h-5 w-5" />
+          </div>
+          <h2 class="mt-4 text-base font-semibold text-navy">{category.name}</h2>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{category.description}</p>
+          <a href={category.href} class="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-brand hover:underline">
+            View rental options
+          </a>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- How sourcing and quotations work -->
+  <Section
+    background="white"
+    eyebrow="How it works"
+    title="How sourcing and quotations work"
+    intro="Purchases are quote-based rather than listed-price, because hardware pricing depends on configuration, availability, and order volume at the time of inquiry."
+  >
+    <StepsList items={sourcingSteps} />
+    <div class="mt-8 max-w-3xl rounded-xl border border-slate-200 bg-surface-muted p-6">
+      <h3 class="text-base font-semibold text-navy">What to include in your purchase request</h3>
+      <ul class="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+        <li class="inline-flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span>Item categories and quantities</span></li>
+        <li class="inline-flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span>Target specifications or preferred models</span></li>
+        <li class="inline-flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span>Delivery city and state</span></li>
+        <li class="inline-flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span>Billing details for corporate invoicing</span></li>
+      </ul>
+    </div>
+  </Section>
+
+  <!-- New equipment -->
+  <Section
+    background="grey"
+    eyebrow="Equipment condition"
+    title="New equipment and business-grade options"
+    intro="Orders can be scoped for new hardware or suitable business-grade alternatives depending on your requirements and budget. Condition and availability are confirmed per item on the quotation, so what you approve is what is supplied."
+  >
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-navy">New equipment</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          Where available, new units are quoted with manufacturer warranty coverage as stated on the
+          quotation. This suits organisations that need current-generation hardware, full warranty
+          terms, and manufacturer support channels for their deployments.
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-navy">Business-grade alternatives</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          For cost-sensitive orders, suitable business-grade equipment can be quoted where available.
+          Condition, warranty coverage, and any limitations are described clearly on the quotation
+          before you approve the purchase.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Brands we supply -->
+  <Section
+    background="white"
+    eyebrow="Brands"
+    title="Brands we supply"
+    intro="RENTROX sources IT hardware across major manufacturers. Specific brands and models are confirmed on quotation based on availability and your requirements."
+  >
+    {siteConfig.showBrandLogos ? (
+      <p class="text-sm text-slate-600">Brand logos will be listed here once verified.</p>
+    ) : (
+      <p class="rounded-xl border border-slate-200 bg-surface-muted px-5 py-4 text-sm font-medium text-navy">
+        Quotes available across major brands
+      </p>
+    )}
+    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600">
+      If your organisation standardises on particular manufacturers — for example for fleet
+      consistency, existing support contracts, or procurement policy — mention the brands in your
+      request and we will quote accordingly where supply allows.
+    </p>
+  </Section>
+
+  <!-- Bulk and corporate purchase -->
+  <Section
+    background="grey"
+    eyebrow="Bulk & corporate"
+    title="Bulk and corporate purchases"
+    intro="Larger orders and company-wide rollouts are handled with the same itemised quotation process, scoped to your deployment schedule."
+  >
+    <FeatureList items={buyBenefits} columns={3} />
+    <div class="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-slate-700">
+      <p>
+        For bulk purchases — new office floors, fleet refreshes, or multi-site rollouts — share the
+        total quantities per category and your preferred delivery windows. Phased deliveries can be
+        arranged so hardware arrives aligned with onboarding batches or site readiness rather than
+        sitting in storage.
+      </p>
+      <p>
+        Corporate buyers can include GST invoicing requirements, billing addresses, and purchase
+        order references in the quote request. Payment terms and accepted methods are confirmed on
+        the proforma invoice before dispatch.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Warranty and invoicing -->
+  <Section
+    background="white"
+    eyebrow="Terms"
+    title="Warranty, invoicing, and payment"
+    intro="Commercial terms are stated on each quotation so there are no surprises at approval time."
+  >
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-xl border border-slate-200 bg-surface-muted p-6">
+        <h3 class="text-base font-semibold text-navy">Warranty</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">[[WARRANTY_POLICY]]</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-surface-muted p-6">
+        <h3 class="text-base font-semibold text-navy">Payment terms</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">[[PAYMENT_TERMS]]</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-surface-muted p-6">
+        <h3 class="text-base font-semibold text-navy">Dispatch and delivery</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">[[DELIVERY_TIMELINE]]</p>
+      </div>
+    </div>
+    <p class="mt-6 max-w-3xl text-sm text-slate-600">
+      Questions about a specific item&apos;s warranty or invoicing? Mention it in your quote request
+      or{' '}
+      <a href="/contact/" class="font-medium text-brand underline-offset-2 hover:underline">
+        contact us
+      </a>
+      .
+    </p>
+  </Section>
+
+  <!-- FAQ -->
+  <Section
+    background="grey"
+    eyebrow="FAQ"
+    title="Buying IT equipment: common questions"
+    intro="Answers to the questions procurement and IT teams ask most before placing a hardware order."
+    align="center"
+  >
+    <FAQ items={faqs} />
+  </Section>
+
+  <!-- Related links -->
+  <Section background="white" eyebrow="Related" title="Related services">
+    <RelatedLinks title="Explore related pages" links={relatedLinks} />
+  </Section>
+
+  <!-- Final CTA -->
+  <CTASection
+    title="Tell us what you need and we will prepare a quote."
+    text="Share your equipment list, quantities, specifications, and delivery location. Our team will respond with an itemised purchase quotation."
+  />
+</BaseLayout>

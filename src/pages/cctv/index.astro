@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedLinks, { type RelatedLinkItem } from '../../components/RelatedLinks.astro';
+import { serviceSchema, faqSchema, getWhatsAppHref, type FaqItem } from '../../lib/schema';
+
+const pageTitle = 'CCTV Installation Services | RENTROX';
+const pageDescription =
+  'CCTV and surveillance system installation for offices and commercial sites. Share your site details for a survey-based quote from RENTROX.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'CCTV Installation', href: '/cctv/' },
+];
+
+const quoteHref = '/get-a-quote/?service=other&item=cctv';
+const { href: whatsappHref, external: whatsappExternal } = getWhatsAppHref();
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What types of sites do you install CCTV for?',
+    answer:
+      'We handle CCTV installation for offices and commercial sites. The scope — camera count, coverage areas, and recording requirements — is defined after reviewing your site.',
+  },
+  {
+    question: 'What should I share before requesting a quote?',
+    answer:
+      'Share your site address, approximate area to be covered, the number of entry points or critical zones, and whether recording needs to be stored on-site or accessed remotely.',
+  },
+  {
+    question: 'Can CCTV be combined with other services?',
+    answer:
+      'Yes. CCTV installation is often coordinated alongside office network projects, since cameras and recorders connect to the same site infrastructure.',
+  },
+];
+
+const relatedLinks: RelatedLinkItem[] = [
+  { label: 'Network Solutions & Management', href: '/network-support/', description: 'Office networking setup and ongoing support.' },
+  { label: 'Contact RENTROX', href: '/contact/', description: 'Reach us with questions or site details.' },
+];
+
+const schema = [
+  serviceSchema('CCTV Installation', 'Installation of CCTV and surveillance systems for offices and commercial sites.', '/cctv/'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/cctv/"
+  schema={schema}
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="CCTV Installation"
+    title="CCTV Installation"
+    intro="RENTROX installs CCTV and surveillance systems for offices and commercial sites. Camera placement, coverage, and recording are scoped to your premises so the installation matches how your site actually operates."
+    primaryCta={{ label: 'Get a Quote', href: quoteHref }}
+    secondaryCta={{
+      label: 'Chat on WhatsApp',
+      href: whatsappHref,
+      external: whatsappExternal,
+      dataEvent: 'whatsapp_click',
+    }}
+    image={{
+      icon: 'camera',
+      label: 'CCTV camera installation for offices and commercial sites',
+      alt: 'CCTV surveillance camera installed at an office or commercial site',
+    }}
+  />
+
+  <Section
+    background="grey"
+    eyebrow="The service"
+    title="Surveillance for offices and commercial sites"
+    intro="A practical CCTV installation covers more than mounting cameras — it is about covering the right areas, recording reliably, and keeping the system maintainable."
+  >
+    <div class="max-w-3xl space-y-4 text-base leading-relaxed text-slate-700">
+      <p>
+        We install CCTV systems for offices and commercial premises, covering entry points, common
+        areas, storage rooms, reception zones, and other locations your business wants monitored.
+        Camera types, positions, and recording setup are agreed after reviewing the site so the
+        system fits the layout rather than a generic template.
+      </p>
+      <p>
+        Because cameras connect to the same site infrastructure as your network, CCTV projects are
+        often coordinated alongside office network work. If you already have a network project
+        planned, mention CCTV in the same request and we will scope both together.
+      </p>
+      <p>
+        For larger sites, coverage can be phased — starting with high-priority zones and expanding
+        as needed. Recording retention, remote viewing options, and maintenance expectations are
+        all confirmed in your quotation before installation begins.
+      </p>
+    </div>
+  </Section>
+
+  <Section
+    background="white"
+    eyebrow="Getting started"
+    title="What to share for a site survey"
+    intro="A short site description is enough to start. We will confirm what else is needed once we understand the scope."
+  >
+    <div class="max-w-3xl">
+      <ul class="grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
+        <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-surface-muted px-5 py-4">
+          Site address and approximate area to cover
+        </li>
+        <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-surface-muted px-5 py-4">
+          Entry points, exits, and critical zones
+        </li>
+        <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-surface-muted px-5 py-4">
+          Whether recording stays on-site or needs remote access
+        </li>
+        <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-surface-muted px-5 py-4">
+          Any existing cameras or cabling to reuse
+        </li>
+      </ul>
+      <div class="mt-8">
+        <Button href={quoteHref} variant="primary" size="lg">
+          Request a Site Survey Quote
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    background="grey"
+    eyebrow="FAQ"
+    title="CCTV installation questions"
+    intro="Short answers to the questions we hear most before a site survey."
+    align="center"
+  >
+    <FAQ items={faqs} />
+  </Section>
+
+  <Section background="white" eyebrow="Related" title="Related pages">
+    <RelatedLinks title="Explore related pages" links={relatedLinks} />
+  </Section>
+
+  <CTASection
+    title="Tell us about your site and we will prepare a quote."
+    text="Share your premises details, coverage areas, and recording requirements. We will respond with survey and installation options."
+  />
+</BaseLayout>

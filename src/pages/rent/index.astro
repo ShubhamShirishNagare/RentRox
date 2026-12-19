@@ -93,16 +93,16 @@ const schema = [
   description={pageDescription}
   canonicalPath="/rent/"
   schema={schema}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Rent', href: '/rent/' },
+  ]}
 >
   <!-- Hero -->
   <PageHero
     eyebrow="IT Equipment Rental"
     title="IT Equipment Rental"
     intro="RENTROX supplies laptops, desktops, workstations, servers, networking equipment, projectors, and peripherals on flexible rental terms for businesses. Systems are configured to your requirements and supported during the rental period."
-    breadcrumbs={[
-      { name: 'Home', href: '/' },
-      { name: 'Rent', href: '/rent/' },
-    ]}
     primaryCta={{ label: 'Get a Quote', href: `${quoteLink.href}?service=rent` }}
     secondaryCta={{
       label: 'Chat on WhatsApp',

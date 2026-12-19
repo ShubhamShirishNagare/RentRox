@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import StepsList, { type StepItem } from '../../components/StepsList.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedLinks, { type RelatedLinkItem } from '../../components/RelatedLinks.astro';
+import { serviceSchema, faqSchema, getWhatsAppHref } from '../../lib/schema';
+import { faqsByGroup } from '../../data/faqs';
+
+const pageTitle = 'Custom PC & Workstation Builds | RENTROX';
+const pageDescription =
+  'Custom-configured PCs and workstations for design, video editing, engineering, and software development. Tell us your workload and get a build quote.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Build', href: '/build/' },
+];
+
+const quoteHref = '/get-a-quote/?service=configure';
+const { href: whatsappHref, external: whatsappExternal } = getWhatsAppHref();
+
+const buildProcess: StepItem[] = [
+  {
+    title: 'Share your workload',
+    text: 'Tell us the software your team runs, the tasks it performs, the number of systems needed, and any budget or delivery constraints.',
+  },
+  {
+    title: 'We recommend a configuration',
+    text: 'Based on your requirements, we propose processor, memory, graphics, and storage options that match the workload — not generic presets.',
+  },
+  {
+    title: 'Assembly and testing',
+    text: 'Systems are assembled, firmware and drivers are set up, and each unit is tested before it leaves our hands.',
+  },
+  {
+    title: 'Delivery and setup',
+    text: 'Configured systems are delivered with agreed operating system or software readiness, ready for your team to start work.',
+  },
+];
+
+const workloads: { name: string; icon: string; matters: string[]; description: string }[] = [
+  {
+    name: 'Design and Architecture',
+    icon: 'compass',
+    description:
+      'CAD drafting, 3D modelling, and BIM workflows place sustained demands on both processor and graphics performance.',
+    matters: [
+      'A capable processor for modelling and regeneration tasks',
+      'Dedicated graphics memory for viewport performance',
+      'Generous RAM for large project files and multitasking',
+      'Fast storage for project files and asset libraries',
+    ],
+  },
+  {
+    name: 'Video Editing and 3D',
+    icon: 'film',
+    description:
+      'Timeline editing, colour grading, and 3D rendering benefit from strong multi-core processors and dedicated graphics.',
+    matters: [
+      'Multi-core processor performance for exports and effects',
+      'Dedicated graphics card suited to the editing or rendering software',
+      'High RAM capacity for large timelines and scenes',
+      'Fast NVMe-class storage for media and cache files',
+    ],
+  },
+  {
+    name: 'Engineering and Simulation',
+    icon: 'cpu',
+    description:
+      'Simulation, analysis, and engineering software often runs for long periods and benefits from stable, well-cooled systems.',
+    matters: [
+      'Processor cores and threads for solver and analysis workloads',
+      'RAM sized for large models and datasets',
+      'Reliable cooling for sustained multi-hour runs',
+      'Storage capacity for simulation output and archives',
+    ],
+  },
+  {
+    name: 'Software Development',
+    icon: 'laptop',
+    description:
+      'Development environments, containers, virtual machines, and build pipelines need balanced CPU, memory, and fast storage.',
+    matters: [
+      'Processor performance for compiles and builds',
+      'RAM headroom for IDEs, browsers, and virtual machines',
+      'Fast storage for repositories and container images',
+      'Multiple displays supported for efficient workflows',
+    ],
+  },
+  {
+    name: 'Office and Business',
+    icon: 'building',
+    description:
+      'Standard business desktops and laptops prioritise reliability, battery life, and everyday productivity at lower cost.',
+    matters: [
+      'Processor and memory sufficient for office suites and browsers',
+      'Dependable build quality for daily use',
+      'Standard connectivity and docking support',
+      'Cost-effective specifications matched to the role',
+    ],
+  },
+];
+
+const requestChecklist: string[] = [
+  'The primary software or applications the system will run',
+  'Number of monitors and preferred display sizes',
+  'Target budget range, if you have one',
+  'Preferred form factor — tower, compact, or laptop',
+  'Storage capacity needs for files, projects, or datasets',
+  'Quantity of systems required',
+  'Any future expansion you want the build to allow for',
+];
+
+const faqs = faqsByGroup.build;
+
+const relatedLinks: RelatedLinkItem[] = [
+  { label: 'Buy IT Equipment', href: '/buy/', description: 'Purchase standard IT hardware outright.' },
+  { label: 'Desktops & Workstations Rental', href: '/rent/desktops-workstations/', description: 'Rent configured systems for fixed terms.' },
+  { label: 'Network Solutions & Management', href: '/network-support/', description: 'Networking setup and ongoing support.' },
+  { label: 'E-Waste Collection', href: '/e-waste/', description: 'Collection and handover of retired equipment.' },
+];
+
+const schema = [
+  serviceSchema('PC & Workstation Configuration', 'Custom configuration and assembly of desktop PCs and workstations matched to software, memory, storage, and display requirements.', '/build/'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/build/"
+  schema={schema}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero -->
+  <PageHero
+    eyebrow="Custom Configuration"
+    title="Custom PC & Workstation Configuration"
+    intro="When standard hardware does not fit your workload, RENTROX configures and assembles desktop PCs and workstations matched to your software, performance, and budget requirements. Share your workload and we will recommend a build."
+    primaryCta={{ label: 'Get a Quote', href: quoteHref }}
+    secondaryCta={{
+      label: 'Chat on WhatsApp',
+      href: whatsappHref,
+      external: whatsappExternal,
+      dataEvent: 'whatsapp_click',
+    }}
+    image={{
+      icon: 'cpu',
+      label: 'Custom-configured PC and workstation build',
+      alt: 'Custom-configured desktop PC and workstation for professional workloads',
+    }}
+  />
+
+  <!-- Process -->
+  <Section
+    background="grey"
+    eyebrow="How it works"
+    title="How custom builds work"
+    intro="Every build starts with your workload, not a catalogue preset. The process keeps specifications tied to what your team actually runs."
+  >
+    <StepsList items={buildProcess} />
+  </Section>
+
+  <!-- Workload sections -->
+  <Section
+    background="white"
+    eyebrow="By workload"
+    title="Built for the work your team does"
+    intro="Different applications stress different parts of a system. These are the factors that typically matter for each kind of workload — your exact requirements are confirmed in the build quote."
+  >
+    <div class="space-y-6">
+      {workloads.map((workload) => (
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+          <div class="flex items-start gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-brand">
+              <Icon name={workload.icon} class="h-5 w-5" />
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-navy">{workload.name}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 md:text-base">
+                {workload.description}
+              </p>
+              <ul class="mt-4 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+                {workload.matters.map((item) => (
+                  <li class="inline-flex items-start gap-2">
+                    <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Upgrades and reconfiguration -->
+  <Section
+    background="grey"
+    eyebrow="Lifecycle"
+    title="Upgrades and reconfiguration"
+    intro="Workloads change. A system that fit last year may need more memory, a faster storage drive, or a graphics upgrade as software demands grow."
+  >
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-navy">Planning for upgrades</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          If you know a workload will grow, mention it when requesting your build. Choosing a
+          compatible motherboard, power supply, and chassis with expansion headroom keeps future
+          upgrades simple and avoids premature replacement.
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-navy">Reconfiguration requests</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          Existing systems can be reviewed for upgrade options such as additional RAM, larger or
+          faster storage, or display connectivity changes. Share the current configuration and the
+          new requirement, and we will advise what is feasible.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- What to include in your request -->
+  <Section
+    background="white"
+    eyebrow="Getting started"
+    title="What to include in your request"
+    intro="The more detail you share about the workload, the more accurately we can recommend and price a configuration."
+  >
+    <div class="grid gap-8 lg:grid-cols-2">
+      <ul class="space-y-3">
+        {requestChecklist.map((item) => (
+          <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-surface-muted px-5 py-4 text-sm text-slate-700">
+            <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-col justify-center rounded-xl border border-slate-200 bg-navy p-6 text-white md:p-8">
+        <h3 class="text-xl font-bold text-white">Ready to spec your build?</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          Send your workload details through the quote form. We will come back with recommended
+          configurations and pricing for your review.
+        </p>
+        <div class="mt-6">
+          <Button href={quoteHref} variant="primary" size="lg" onDark={true}>
+            Get a Build Quote
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FAQ -->
+  <Section
+    background="grey"
+    eyebrow="FAQ"
+    title="Custom builds: common questions"
+    intro="Answers about configuration, warranty, and turnaround for custom PCs and workstations."
+    align="center"
+  >
+    <FAQ items={faqs} />
+  </Section>
+
+  <!-- Related links -->
+  <Section background="white" eyebrow="Related" title="Related services">
+    <RelatedLinks title="Explore related pages" links={relatedLinks} />
+  </Section>
+
+  <!-- Final CTA -->
+  <CTASection
+    title="Tell us what you need and we will prepare a quote."
+    text="Share the software, workloads, quantities, and delivery requirements for your custom PCs or workstations. We will respond with recommended configurations and pricing."
+  />
+</BaseLayout>

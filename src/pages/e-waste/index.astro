@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import StepsList, { type StepItem } from '../../components/StepsList.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedLinks, { type RelatedLinkItem } from '../../components/RelatedLinks.astro';
+import { serviceSchema, faqSchema, getWhatsAppHref } from '../../lib/schema';
+import { faqsByGroup } from '../../data/faqs';
+
+const pageTitle = 'IT E-Waste Collection Services | RENTROX';
+const pageDescription =
+  'RENTROX arranges collection and handover to authorised recyclers for retired business IT equipment — laptops, servers, networking gear, monitors, and peripherals.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'E-Waste', href: '/e-waste/' },
+];
+
+const quoteHref = '/get-a-quote/?service=ewaste';
+const { href: whatsappHref, external: whatsappExternal } = getWhatsAppHref();
+
+const acceptableItems: { category: string; examples: string }[] = [
+  { category: 'Computing devices', examples: 'Laptops, desktops, workstations, tablets, and smartphones' },
+  { category: 'Servers and storage', examples: 'Tower and rack servers, storage arrays, and backup hardware' },
+  { category: 'Networking equipment', examples: 'Switches, routers, firewalls, access points, and cabling' },
+  { category: 'Displays and printers', examples: 'Monitors, projectors, printers, scanners, and peripherals' },
+  { category: 'Power and accessories', examples: 'UPS units, docking stations, adapters, and batteries' },
+];
+
+const pickupSteps: StepItem[] = [
+  {
+    title: 'Send a pickup request',
+    text: 'Share an approximate item list with quantities, your pickup address, and preferred collection dates through the quote form or WhatsApp.',
+  },
+  {
+    title: 'We confirm the arrangement',
+    text: 'We review the items and location, confirm pickup feasibility and any charges, and agree a collection schedule.',
+  },
+  {
+    title: 'Handover to authorised recyclers',
+    text: 'Collected equipment is handed over to authorised recyclers through the agreed process. Documentation depends on the recycler workflow and is confirmed per collection.',
+  },
+];
+
+const infoChecklist: string[] = [
+  'An approximate item list with quantities per category',
+  'The pickup address with floor and building-access notes',
+  'Preferred collection dates or windows',
+  'Whether items are packed, boxed, or loose',
+  'Any items that may need separate handling',
+  'Completed data-removal steps for devices that stored company data',
+];
+
+const faqs = faqsByGroup['e-waste'];
+
+const relatedLinks: RelatedLinkItem[] = [
+  { label: 'IT Equipment Rental', href: '/rent/', description: 'Rent hardware instead of purchasing new units.' },
+  { label: 'Buy IT Equipment', href: '/buy/', description: 'Purchase replacement IT hardware.' },
+  { label: 'Network Solutions & Management', href: '/network-support/', description: 'Networking setup and ongoing support.' },
+  { label: 'About RENTROX', href: '/about/', description: 'Learn about the company and its services.' },
+];
+
+const schema = [
+  serviceSchema('E-Waste Collection', 'Structured collection and handover to authorised recyclers for retired business IT equipment and electronics.', '/e-waste/'),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/e-waste/"
+  schema={schema}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero -->
+  <PageHero
+    eyebrow="E-Waste Collection"
+    title="E-Waste Collection"
+    intro="RENTROX arranges collection and handover to authorised recyclers for retired business IT equipment. Whether you are refreshing laptops, decommissioning servers, or clearing an office, we coordinate the pickup so equipment leaves your premises responsibly."
+    primaryCta={{ label: 'Request Collection', href: quoteHref }}
+    secondaryCta={{
+      label: 'Chat on WhatsApp',
+      href: whatsappHref,
+      external: whatsappExternal,
+      dataEvent: 'whatsapp_click',
+    }}
+    image={{
+      icon: 'recycle',
+      label: 'Retired IT equipment for e-waste collection',
+      alt: 'Retired business IT equipment including laptops, servers, and monitors for collection',
+    }}
+  />
+
+  <!-- What can be handed over -->
+  <Section
+    background="grey"
+    eyebrow="What we collect"
+    title="Equipment eligible for collection"
+    intro="A wide range of business IT equipment can be included in a collection request. If you are unsure whether an item qualifies, list it in your request and we will confirm."
+  >
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {acceptableItems.map((item) => (
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-base font-semibold text-navy">{item.category}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.examples}</p>
+        </div>
+      ))}
+      <div class="rounded-xl border border-dashed border-slate-300 bg-white p-6">
+        <h2 class="text-base font-semibold text-navy">Other items</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Cables, accessories, and other office electronics can often be included — mention them in
+          your request.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- How pickup works -->
+  <Section
+    background="white"
+    eyebrow="How it works"
+    title="How a pickup request works"
+    intro="Collection is arranged per request based on the items, quantity, and location. There is no fixed schedule — you tell us what you have and when you need it gone."
+  >
+    <StepsList items={pickupSteps} />
+    <div class="mt-8 max-w-3xl rounded-xl border border-slate-200 bg-surface-muted p-6">
+      <h3 class="text-base font-semibold text-navy">Before handover: data removal</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Devices that stored company or personal data should have that data backed up and removed by
+        your team before collection. Complete your organisation&apos;s data-removal steps — account
+        sign-outs, drive wiping, and removal of SIM cards or external media — before the pickup date.
+      </p>
+    </div>
+  </Section>
+
+  <!-- What to provide -->
+  <Section
+    background="grey"
+    eyebrow="Request details"
+    title="What to include in your request"
+    intro="A clear item list and access notes help us confirm pickup quickly and avoid surprises on collection day."
+  >
+    <div class="grid gap-8 lg:grid-cols-2">
+      <ul class="space-y-3">
+        {infoChecklist.map((item) => (
+          <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-700">
+            <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="space-y-4">
+        <div class="rounded-xl border border-accent/40 bg-white p-6">
+          <p class="text-sm font-semibold tracking-wide text-navy uppercase">
+            [[EWASTE_COMPLIANCE_DETAILS]]
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Registration numbers, recycler tie-up details, or compliance documentation will be listed
+            here once confirmed.
+          </p>
+        </div>
+        <p class="text-sm leading-relaxed text-slate-600">
+          For larger clear-outs — full office decommissions or multi-site refreshes — share the
+          overall scope and we will structure the collection accordingly.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FAQ -->
+  <Section
+    background="white"
+    eyebrow="FAQ"
+    title="E-waste collection: common questions"
+    intro="Answers about what we collect, how handover works, and what to prepare before pickup."
+    align="center"
+  >
+    <FAQ items={faqs} />
+  </Section>
+
+  <!-- Related links -->
+  <Section background="grey" eyebrow="Related" title="Related services">
+    <RelatedLinks title="Explore related pages" links={relatedLinks} />
+  </Section>
+
+  <!-- Final CTA -->
+  <CTASection
+    title="Tell us what you need and we will prepare a quote."
+    text="Share your item list, quantities, pickup location, and preferred dates. We will confirm the collection arrangement and any applicable charges."
+  />
+</BaseLayout>
