@@ -37,8 +37,8 @@
   }
 
   h1 {
-    font-size: 1.875rem; /* 30px mobile */
-    line-height: 1.2;
+    font-size: 1.75rem; /* 28px mobile */
+    line-height: 1.15;
     font-weight: 700;
     color: var(--color-navy);
   }

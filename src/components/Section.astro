@@ -7,6 +7,7 @@ interface Props {
   id?: string;
   compact?: boolean;
   align?: 'left' | 'center';
+  className?: string;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   id,
   compact = false,
   align = 'left',
+  className = '',
 } = Astro.props;
 
 const bgClasses: Record<string, string> = {
@@ -25,15 +27,15 @@ const bgClasses: Record<string, string> = {
   navy: 'bg-navy text-white',
 };
 
-const paddingClass = compact ? 'py-10 md:py-14' : 'py-14 md:py-20';
+const paddingClass = compact ? 'py-8 md:py-14' : 'py-10 md:py-20';
 const isDark = background === 'navy';
 const headerAlign = align === 'center' ? 'mx-auto text-center' : '';
 ---
 
-<section id={id} class={`${bgClasses[background]} ${paddingClass}`}>
+<section id={id} class={`${bgClasses[background]} ${paddingClass} ${className}`}>
   <div class="container">
     {(eyebrow || title || intro) && (
-      <div class={`mb-10 max-w-2xl ${headerAlign}`}>
+      <div class={`mb-6 max-w-2xl md:mb-10 ${headerAlign}`}>
         {eyebrow && (
           <p
             class={`text-xs font-semibold tracking-wider uppercase ${
@@ -45,7 +47,7 @@ const headerAlign = align === 'center' ? 'mx-auto text-center' : '';
         )}
         {title && (
           <h2
-            class={`mt-2 text-2xl font-bold tracking-tight md:text-3xl ${
+            class={`mt-2 text-[22px] leading-snug font-bold tracking-tight md:text-3xl ${
               isDark ? 'text-white' : 'text-navy'
             }`}
           >

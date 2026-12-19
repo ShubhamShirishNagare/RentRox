@@ -134,11 +134,11 @@ const schema = [
     title="What you can rent"
     intro="Six equipment categories cover most business IT rental requirements. Each page lists available configurations and answers common questions."
   >
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
       {equipmentCategories.map((category) => (
         <a
           href={category.href}
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+          class="group flex h-full w-64 shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md md:w-auto md:shrink"
         >
           <ImagePlaceholder
             icon={category.icon}

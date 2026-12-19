@@ -25,7 +25,7 @@ const gridClasses: Record<number, string> = {
 <div class={`grid gap-6 ${gridClasses[columns]}`}>
   {items.map((item) => (
     <div
-      class={`rounded-xl border p-6 ${
+      class={`rounded-xl border p-5 md:p-6 ${
         onDark
           ? 'border-white/15 bg-white/5 text-white'
           : 'border-slate-200 bg-white text-navy shadow-sm'

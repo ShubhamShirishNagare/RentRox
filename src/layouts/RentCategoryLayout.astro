@@ -145,8 +145,8 @@ const rentalTerms: { label: string; value: string }[] = [
       <div class="space-y-10">
         {groupedItems.map((group) => (
           <div>
-            <h3 class="mb-5 text-xl font-semibold text-navy">{group.name}</h3>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <h3 class="mb-4 text-lg font-semibold text-navy md:mb-5 md:text-xl">{group.name}</h3>
+            <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
               {group.items.map((item) => (
                 <EquipmentCard item={item} icon={category.icon} />
               ))}
@@ -155,7 +155,7 @@ const rentalTerms: { label: string; value: string }[] = [
         ))}
       </div>
     ) : (
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
         {category.items.map((item) => (
           <EquipmentCard item={item} icon={category.icon} />
         ))}

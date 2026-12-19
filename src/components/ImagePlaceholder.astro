@@ -7,6 +7,7 @@ interface Props {
   label?: string;
   alt?: string;
   class?: string;
+  mobile?: 'hide' | 'show';
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   label,
   alt,
   class: className = '',
+  mobile = 'hide',
 } = Astro.props;
 
 const aspectClasses: Record<string, string> = {
@@ -28,7 +30,7 @@ const showDevLabel = Boolean(import.meta.env.DEV && label);
 ---
 
 <div
-  class={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-navy via-[#12335e] to-brand text-white ${aspectClasses[aspect]} ${className}`}
+  class={`relative w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-navy via-[#12335e] to-brand text-white ${aspectClasses[aspect]} ${mobile === 'hide' ? 'hidden md:flex' : 'flex'} ${className}`}
   role={alt ? 'img' : undefined}
   aria-label={alt || undefined}
   aria-hidden={alt ? undefined : 'true'}

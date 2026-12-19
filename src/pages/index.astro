@@ -146,6 +146,7 @@ const certifications: { name: string; note?: string }[] = [];
             label="Homepage hero IT setup image"
             alt="Business IT hardware setup including laptops, workstations, servers, and networking equipment"
             aspect="4/3"
+            mobile="show"
             class="ring-1 ring-white/20 shadow-xl"
           />
         </div>
@@ -173,14 +174,16 @@ const certifications: { name: string; note?: string }[] = [];
     title="End-to-end IT hardware and support services"
     intro="Choose the procurement model that fits your budget and timeline—rental, direct purchase, custom configuration, network management, or end-of-life handover."
   >
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
       {homeServices.map((service) => (
-        <ServiceCard
-          title={service.name}
-          description={service.shortDescription}
-          href={service.href}
-          icon={service.icon}
-        />
+        <div class="w-64 shrink-0 snap-start md:w-auto md:shrink">
+          <ServiceCard
+            title={service.name}
+            description={service.shortDescription}
+            href={service.href}
+            icon={service.icon}
+          />
+        </div>
       ))}
     </div>
   </Section>
@@ -192,11 +195,11 @@ const certifications: { name: string; note?: string }[] = [];
     title="Rental equipment across six business categories"
     intro="Explore the hardware categories available for quote-based short-term and long-term business rental."
   >
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
       {equipmentCategories.map((category) => (
         <a
           href={category.href}
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+          class="group flex h-full w-64 shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md md:w-auto md:shrink"
         >
           <ImagePlaceholder
             icon={category.icon}
@@ -222,12 +225,13 @@ const certifications: { name: string; note?: string }[] = [];
     </div>
   </Section>
 
-  <!-- 4. Why RENTROX -->
+  <!-- 4. Why RENTROX (desktop only; compact links row shown on mobile) -->
   <Section
     background="grey"
     eyebrow="Why RENTROX"
     title="Built for IT and procurement teams"
     intro="Clear processes designed to help organisations plan, deploy, and maintain business hardware without unnecessary friction."
+    className="hidden md:block"
   >
     <FeatureList items={whyRentroxFeatures} columns={3} />
   </Section>
@@ -242,8 +246,8 @@ const certifications: { name: string; note?: string }[] = [];
     <StepsList items={processSteps} />
   </Section>
 
-  <!-- 6. Build your own workstation teaser -->
-  <Section background="grey" id="custom-builds">
+  <!-- 6. Build your own workstation teaser (desktop only) -->
+  <Section background="grey" id="custom-builds" className="hidden md:block">
     <div class="grid items-center gap-10 lg:grid-cols-12">
       <div class="lg:col-span-6">
         <ImagePlaceholder
@@ -292,12 +296,13 @@ const certifications: { name: string; note?: string }[] = [];
     </div>
   </Section>
 
-  <!-- 7. Industries -->
+  <!-- 7. Industries (desktop only) -->
   <Section
     background="white"
     eyebrow="Industries"
     title="Hardware planning for diverse business sectors"
     intro="Typical IT equipment needs differ across teams. Explore how rental, purchase, and configuration map to your sector."
+    className="hidden md:block"
   >
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {industries.map((industry) => (
@@ -319,6 +324,24 @@ const certifications: { name: string; note?: string }[] = [];
       <Button href="/industries/" variant="secondary">
         View all industries
       </Button>
+    </div>
+  </Section>
+
+  <!-- Mobile-only compact links replacing the desktop-only sections above -->
+  <Section background="grey" compact={true} className="md:hidden">
+    <div class="grid grid-cols-2 gap-3">
+      <a
+        href="/build/"
+        class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-navy bg-white px-4 py-3 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+      >
+        Custom PC Builds
+      </a>
+      <a
+        href="/industries/"
+        class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-navy bg-white px-4 py-3 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+      >
+        Industries
+      </a>
     </div>
   </Section>
 
