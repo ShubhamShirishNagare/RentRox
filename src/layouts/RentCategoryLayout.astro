@@ -1,0 +1,248 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import EquipmentCard from '../components/EquipmentCard.astro';
+import StepsList, { type StepItem } from '../components/StepsList.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import RelatedLinks, { type RelatedLinkItem } from '../components/RelatedLinks.astro';
+import {
+  serviceSchema,
+  faqSchema,
+  getWhatsAppHref,
+  type FaqItem,
+} from '../lib/schema';
+import type { EquipmentCategory } from '../data/equipment';
+
+export interface EventsBlock {
+  title: string;
+  intro: string;
+  items: string[];
+}
+
+interface Props {
+  category: EquipmentCategory;
+  heading: string;
+  intro: string;
+  metaTitle: string;
+  metaDescription: string;
+  overview: string[];
+  useCases: string[];
+  eventsBlock?: EventsBlock;
+  relatedLinks: RelatedLinkItem[];
+  faqs: FaqItem[];
+}
+
+const {
+  category,
+  heading,
+  intro,
+  metaTitle,
+  metaDescription,
+  overview,
+  useCases,
+  eventsBlock,
+  relatedLinks,
+  faqs,
+} = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Rent', href: '/rent/' },
+  { name: category.name, href: category.href },
+];
+
+const quoteHref = `/get-a-quote/?service=rent&item=${encodeURIComponent(category.slug)}`;
+const { href: whatsappHref, external: whatsappExternal } = getWhatsAppHref();
+
+const schema = [
+  serviceSchema(category.name, category.intro, category.href),
+  faqSchema(faqs),
+];
+
+const groupedItems = category.subTypes?.length
+  ? category.subTypes
+      .map((subType) => ({
+        name: subType,
+        items: category.items.filter((item) => item.subType === subType),
+      }))
+      .filter((group) => group.items.length > 0)
+  : null;
+
+const processSteps: StepItem[] = [
+  {
+    title: 'Tell us what you need',
+    text: `Share the ${category.name.toLowerCase()} quantity, preferred specifications, rental duration, and delivery location.`,
+  },
+  {
+    title: 'Receive your quote',
+    text: 'Review an itemised quotation covering configurations, inclusions, pricing, and applicable rental terms.',
+  },
+  {
+    title: 'Delivery and setup',
+    text: 'Approved equipment is prepared, configured, tested, and scheduled for handover at your location.',
+  },
+  {
+    title: 'Ongoing support',
+    text: 'Get assistance during the rental term, and coordinate extension or return pickup when the term ends.',
+  },
+];
+
+const rentalTerms: { label: string; value: string }[] = [
+  { label: 'Minimum rental period', value: '[[MIN_RENTAL_PERIOD]]' },
+  { label: 'Security deposit', value: '[[DEPOSIT_POLICY]]' },
+  { label: 'Delivery and setup', value: '[[DELIVERY_AND_SETUP]]' },
+  { label: 'Replacement and fault handling', value: '[[REPLACEMENT_POLICY]]' },
+];
+---
+
+<BaseLayout
+  title={metaTitle}
+  description={metaDescription}
+  canonicalPath={category.href}
+  schema={schema}
+>
+  <!-- 1. PageHero -->
+  <PageHero
+    eyebrow="IT Equipment Rental"
+    title={heading}
+    intro={intro}
+    breadcrumbs={breadcrumbs}
+    primaryCta={{ label: 'Get a Quote', href: quoteHref }}
+    secondaryCta={{
+      label: 'Chat on WhatsApp',
+      href: whatsappHref,
+      external: whatsappExternal,
+      dataEvent: 'whatsapp_click',
+    }}
+    image={{
+      icon: category.icon,
+      label: `${category.name} photo`,
+      alt: `${category.name} available for business rental`,
+    }}
+  />
+
+  <!-- 2. Overview -->
+  <Section background="grey" eyebrow="Overview" title={`About ${category.name.toLowerCase()} rental`}>
+    <div class="max-w-3xl space-y-4 text-base leading-relaxed text-slate-700">
+      {overview.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 3. Available equipment -->
+  <Section
+    background="white"
+    eyebrow="Available equipment"
+    title={`${category.name} available for rental`}
+    intro="Representative configurations shown for planning. Final specifications, models, and pricing are confirmed on quote."
+  >
+    {groupedItems ? (
+      <div class="space-y-10">
+        {groupedItems.map((group) => (
+          <div>
+            <h3 class="mb-5 text-xl font-semibold text-navy">{group.name}</h3>
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((item) => (
+                <EquipmentCard item={item} icon={category.icon} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {category.items.map((item) => (
+          <EquipmentCard item={item} icon={category.icon} />
+        ))}
+      </div>
+    )}
+
+    {eventsBlock && (
+      <div class="mt-10 rounded-xl border border-slate-200 bg-surface-muted p-6 md:p-8">
+        <h3 class="text-xl font-semibold text-navy">{eventsBlock.title}</h3>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 md:text-base">
+          {eventsBlock.intro}
+        </p>
+        <ul class="mt-5 grid gap-2.5 text-sm text-slate-700 sm:grid-cols-2">
+          {eventsBlock.items.map((item) => (
+            <li class="inline-flex items-start gap-2">
+              <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </Section>
+
+  <!-- 4. Who uses this -->
+  <Section
+    background="grey"
+    eyebrow="Who uses this"
+    title={`Common ${category.name.toLowerCase()} rental scenarios`}
+    intro="Typical situations where renting this equipment helps teams move faster without long-term capital commitment."
+  >
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {useCases.map((useCase) => (
+        <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+          <span class="text-sm leading-relaxed text-slate-700">{useCase}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- 5. Rental terms -->
+  <Section background="white" eyebrow="Rental terms" title="Terms confirmed in your quotation">
+    <div class="max-w-3xl rounded-xl border border-slate-200 bg-surface-muted p-6 md:p-8">
+      <dl class="grid gap-5 sm:grid-cols-2">
+        {rentalTerms.map((term) => (
+          <div>
+            <dt class="text-sm font-semibold text-navy">{term.label}</dt>
+            <dd class="mt-1 text-sm text-slate-600">{term.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600">
+        Final terms are confirmed in your quotation.
+      </p>
+    </div>
+  </Section>
+
+  <!-- 6. How renting works -->
+  <Section
+    background="grey"
+    eyebrow="How it works"
+    title="From requirement to active deployment"
+    intro={`A straightforward four-step process for ${category.name.toLowerCase()} rental inquiries.`}
+  >
+    <StepsList items={processSteps} />
+  </Section>
+
+  <!-- 7. FAQ -->
+  <Section
+    background="white"
+    eyebrow="FAQ"
+    title={`${category.name} rental questions`}
+    intro="Straightforward answers to help your IT and procurement team prepare a quote request."
+    align="center"
+  >
+    <FAQ items={faqs} />
+  </Section>
+
+  <!-- 8. Related services -->
+  <Section background="grey" eyebrow="Related" title="Related services and rentals">
+    <RelatedLinks title="Explore related pages" links={relatedLinks} />
+  </Section>
+
+  <!-- 9. Final CTA -->
+  <CTASection
+    title="Tell us what you need and we will prepare a quote."
+    text={`Share your ${category.name.toLowerCase()} requirements, quantities, specifications, and timeline. Our team will respond with an itemised quotation.`}
+  />
+</BaseLayout>

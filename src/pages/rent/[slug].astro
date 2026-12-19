@@ -1,0 +1,46 @@
+---
+import RentCategoryLayout from '../../layouts/RentCategoryLayout.astro';
+import {
+  equipmentCategories,
+  type EquipmentCategory,
+} from '../../data/equipment';
+import { categoryContent } from '../../data/rentContent';
+import { faqsByGroup, type FaqGroupKey } from '../../data/faqs';
+import type { RelatedLinkItem } from '../../components/RelatedLinks.astro';
+import type { FaqItem } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return equipmentCategories.map((category: EquipmentCategory) => ({
+    params: { slug: category.slug },
+    props: {
+      category,
+      content: categoryContent[category.slug],
+    },
+  }));
+}
+
+const { category, content } = Astro.props;
+
+const faqs: FaqItem[] = faqsByGroup[category.slug as FaqGroupKey];
+const otherRentLinks: RelatedLinkItem[] = equipmentCategories
+  .filter((item) => item.slug !== category.slug)
+  .map((item) => ({
+    label: item.name,
+    href: item.href,
+    description: 'Available for business rental — request a quote.',
+  }));
+const relatedLinks: RelatedLinkItem[] = [...content.serviceLinks, ...otherRentLinks];
+---
+
+<RentCategoryLayout
+  category={category}
+  heading={content.heading}
+  intro={content.intro}
+  metaTitle={content.metaTitle}
+  metaDescription={content.metaDescription}
+  overview={content.overview}
+  useCases={content.useCases}
+  eventsBlock={content.eventsBlock}
+  relatedLinks={relatedLinks}
+  faqs={faqs}
+/>

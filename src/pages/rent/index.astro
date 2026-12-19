@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import ImagePlaceholder from '../../components/ImagePlaceholder.astro';
+import FeatureList, { type FeatureItem } from '../../components/FeatureList.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTASection from '../../components/CTASection.astro';
+import { equipmentCategories } from '../../data/equipment';
+import { faqsByGroup } from '../../data/faqs';
+import { serviceSchema, faqSchema, getWhatsAppHref, type FaqItem } from '../../lib/schema';
+import { quoteLink } from '../../lib/navigation';
+
+const pageTitle = 'IT Equipment Rental for Businesses | RENTROX';
+const pageDescription =
+  'Rent laptops, desktops, workstations, servers, networking equipment, projectors and peripherals for your business. Flexible terms and ongoing support.';
+
+const rentalBenefits: FeatureItem[] = [
+  {
+    icon: 'clock',
+    title: 'Match hardware to the project timeline',
+    text: 'Rent for the period you actually need — from event days to multi-month deployments — instead of owning equipment that sits idle.',
+  },
+  {
+    icon: 'layers',
+    title: 'Scale up or down as requirements change',
+    text: 'Add units for onboarding waves or seasonal demand, and adjust quantities through your rental term rather than absorbing surplus assets.',
+  },
+  {
+    icon: 'sliders',
+    title: 'Configured before delivery',
+    text: 'Systems are set up to your software and workload requirements and tested before handover, so they arrive ready to use.',
+  },
+  {
+    icon: 'wrench',
+    title: 'Support during the rental period',
+    text: 'Fault reporting and assistance channels stay available while equipment is deployed with your team.',
+  },
+  {
+    icon: 'file-text',
+    title: 'Itemised quotations',
+    text: 'Every quote lists configurations, inclusions, and terms clearly before you commit, which helps procurement review and approval.',
+  },
+  {
+    icon: 'recycle',
+    title: 'Planned end-of-term returns',
+    text: 'Extend, upgrade, or return equipment through coordinated handover at the end of your rental term.',
+  },
+];
+
+const rentAdvantages = [
+  'Better fit when demand is temporary, seasonal, or project-based',
+  'No large upfront capital outlay for hardware',
+  'Easier to standardise or refresh configurations between terms',
+  'Bundled support and return logistics with the rental',
+];
+
+const buyAdvantages = [
+  'Ownership of the asset for long-term, stable requirements',
+  'Suitable when the same configuration will be used for years',
+  'No return scheduling or term-end handover needed',
+  'Full control over refresh timing and resale decisions',
+];
+
+const categoryTaglines: Record<string, string> = {
+  laptops: 'Business laptops for onboarding, projects, and training cohorts.',
+  'desktops-workstations': 'Desktop PCs and workstations for office floors and heavy workloads.',
+  servers: 'Tower and rack servers for staging, migrations, and backups.',
+  'networking-equipment': 'Switches, routers, and access points for temporary or permanent sites.',
+  'projectors-events': 'Projection setups for seminars, conferences, and training rooms.',
+  peripherals: 'Monitors, printers, UPS, docks, keyboards, mice, webcams, and headsets.',
+};
+
+const rentFaqs: FaqItem[] = [
+  faqsByGroup.laptops[0],
+  faqsByGroup.laptops[1],
+  faqsByGroup.laptops[4],
+  faqsByGroup.buy[1],
+  faqsByGroup['network-support'][2],
+];
+
+const { href: whatsappHref, external: whatsappExternal } = getWhatsAppHref();
+const schema = [
+  serviceSchema('IT Equipment Rental', 'Business rental of laptops, desktops, workstations, servers, networking equipment, projectors, and peripherals.', '/rent/'),
+  faqSchema(rentFaqs),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/rent/"
+  schema={schema}
+>
+  <!-- Hero -->
+  <PageHero
+    eyebrow="IT Equipment Rental"
+    title="IT Equipment Rental"
+    intro="RENTROX supplies laptops, desktops, workstations, servers, networking equipment, projectors, and peripherals on flexible rental terms for businesses. Systems are configured to your requirements and supported during the rental period."
+    breadcrumbs={[
+      { name: 'Home', href: '/' },
+      { name: 'Rent', href: '/rent/' },
+    ]}
+    primaryCta={{ label: 'Get a Quote', href: `${quoteLink.href}?service=rent` }}
+    secondaryCta={{
+      label: 'Chat on WhatsApp',
+      href: whatsappHref,
+      external: whatsappExternal,
+      dataEvent: 'whatsapp_click',
+    }}
+    image={{
+      icon: 'server',
+      label: 'IT equipment available for business rental',
+      alt: 'Business IT equipment available for rental including laptops, servers, and networking hardware',
+    }}
+  />
+
+  <!-- Rental benefits -->
+  <Section
+    background="grey"
+    eyebrow="Why rent"
+    title="Rent equipment matched to your timeline"
+    intro="Rental works well when hardware demand is temporary, seasonal, or still being defined. These are the practical benefits for IT and procurement teams."
+  >
+    <FeatureList items={rentalBenefits} columns={3} />
+  </Section>
+
+  <!-- Category cards -->
+  <Section
+    background="white"
+    eyebrow="Categories"
+    title="What you can rent"
+    intro="Six equipment categories cover most business IT rental requirements. Each page lists available configurations and answers common questions."
+  >
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {equipmentCategories.map((category) => (
+        <a
+          href={category.href}
+          class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+        >
+          <ImagePlaceholder
+            icon={category.icon}
+            label={`${category.name} photo`}
+            alt={`${category.name} available for business rental`}
+            aspect="16/9"
+            class="rounded-none rounded-t-xl"
+          />
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="text-lg font-semibold text-navy transition-colors group-hover:text-brand">
+              {category.name}
+            </h2>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              {categoryTaglines[category.slug]}
+            </p>
+            <span class="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-brand">
+              <span>View {category.name.toLowerCase()}</span>
+              <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Rent vs Buy comparison -->
+  <Section
+    background="grey"
+    eyebrow="Decision guide"
+    title="Rent vs Buy"
+    intro="Choosing between rental and purchase depends on how long you need the equipment and how stable the requirement is. Neither option is universally better — the right choice follows your deployment timeline."
+  >
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+        <h2 class="text-xl font-bold text-navy">Rent when</h2>
+        <ul class="mt-5 space-y-3">
+          {rentAdvantages.map((item) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+              <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6">
+          <Button href="/rent/" variant="secondary">
+            Explore rentals
+          </Button>
+        </div>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+        <h2 class="text-xl font-bold text-navy">Buy when</h2>
+        <ul class="mt-5 space-y-3">
+          {buyAdvantages.map((item) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+              <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6">
+          <Button href="/buy/" variant="secondary">
+            Explore purchasing
+          </Button>
+        </div>
+      </div>
+    </div>
+    <p class="mt-6 max-w-3xl text-sm text-slate-600">
+      Many organisations combine both: rent for short-term or variable demand and purchase for
+      long-term standard equipment. Both routes are quoted itemised, so procurement can compare
+      options on the same basis.{' '}
+      <a href="/buy/" class="font-medium text-brand underline-offset-2 hover:underline">
+        See how purchasing works
+      </a>
+      .
+    </p>
+  </Section>
+
+  <!-- FAQ -->
+  <Section
+    background="white"
+    eyebrow="FAQ"
+    title="Common rental questions"
+    intro="Answers to the questions IT and procurement teams ask most before requesting a rental quote."
+    align="center"
+  >
+    <FAQ items={rentFaqs} />
+  </Section>
+
+  <!-- Final CTA -->
+  <CTASection
+    title="Tell us what you need and we will prepare a quote."
+    text="Share your equipment categories, quantities, specifications, and rental duration. Our team will respond with an itemised quotation."
+  />
+</BaseLayout>
